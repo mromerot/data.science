@@ -33,6 +33,7 @@ project:
         - file: google-colab/03-Overview-of-Colaboratory-Features.ipynb
         - file: google-colab/04-Quick-primer-Colab Jupyter.ipynb
         - file: google-colab/05-Colab-IA.ipynb
+        - file: google-colab/06-Colab-en-VSCode.md
     - title: VS Code
       children:
         - file: vscode/01-vscode.md
