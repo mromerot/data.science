@@ -52,6 +52,12 @@ project:
         - file: antigravity/04-reglas-skills-mcp.md
         - file: antigravity/05-cli-sdk.md
         - file: antigravity/06-practica-emergencias.ipynb
+    - title: Python
+      children:
+        - file: python/00-python.md
+        - file: python/01-fundamentos.ipynb
+        - file: python/02-programacion.ipynb
+        - file: python/03-numpy.ipynb
     - title: MyST Markdown
       children:
         - file: myst/config-myst.md

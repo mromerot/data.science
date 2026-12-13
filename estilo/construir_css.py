@@ -14,6 +14,7 @@ ICONOS = {
     "Google Colab": "colab",
     "VS Code": "vscode",
     "Antigravity": "antigravity",
+    "Python": "python",
     "MyST Markdown": "myst",
     "Hugging Face": "huggingface",
     "Google Earth Engine": "gee",
