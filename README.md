@@ -8,6 +8,11 @@ Tiene el proposito de documentar y compartir recursos, ejercicios y pruebas con 
 
 Si tienes alguna duda, sugerencia o quieres contribuir, no dudes en contactarme o abrir un issue en el repositorio.
 
+:::{card} 📊 **Google Colab**
+:link: google-colab/01-Introduccion-Colab.ipynb
+Aprende cómo ejecutar cuadernos Jupyter en la nube con Colab.
+:::
+
 **Mauricio Romero**
 
 <https://mromerot.github.io/web/>
