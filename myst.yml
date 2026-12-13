@@ -44,6 +44,14 @@ project:
         - file: vscode/06-git.md
         - file: vscode/07-escritura.md
         - file: vscode/08-productividad.md
+    - title: Antigravity
+      children:
+        - file: antigravity/01-antigravity.md
+        - file: antigravity/02-agentes-planes-artefactos.md
+        - file: antigravity/03-ciencia-de-datos.md
+        - file: antigravity/04-reglas-skills-mcp.md
+        - file: antigravity/05-cli-sdk.md
+        - file: antigravity/06-practica-emergencias.ipynb
     - title: MyST Markdown
       children:
         - file: myst/config-myst.md

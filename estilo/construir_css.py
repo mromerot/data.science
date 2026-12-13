@@ -13,6 +13,7 @@ AQUI = Path(__file__).parent
 ICONOS = {
     "Google Colab": "colab",
     "VS Code": "vscode",
+    "Antigravity": "antigravity",
     "MyST Markdown": "myst",
     "Hugging Face": "huggingface",
     "Google Earth Engine": "gee",
