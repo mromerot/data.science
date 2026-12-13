@@ -163,6 +163,10 @@ Revise los tipos antes de calcular. Tres columnas vienen mal:
 - `fecha`, que llega como texto;
 - los valores en pesos, que llegan como texto con `$` y comas;
 - el código DIVIPOLA, que perdió el cero inicial.
+
+:::{warning} Una columna que no es lo que dice
+En este conjunto, `codificaci_n_segun_divipola` es en realidad un **número consecutivo de registro**, no el código del municipio. Aquí la convertimos a texto para mostrar la técnica; el cuaderno 05 muestra cómo se descubre el problema y cómo se reconstruye el código a partir de los nombres.
+:::
 """)
 
 nb.code(r"""

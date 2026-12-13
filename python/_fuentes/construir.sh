@@ -7,6 +7,7 @@ RAIZ="$(cd "$AQUI/../.." && pwd)"
 TMP="$(mktemp -d)"
 cd "$AQUI"
 cp "$AQUI/../utiles/"*.py "$TMP/"
+[ -d "$AQUI/../datos" ] && cp -R "$AQUI/../datos" "$TMP/datos"   # copias de datos que el repositorio publica
 scripts=("$@"); [ ${#scripts[@]} -eq 0 ] && scripts=(c[0-9][0-9]_*.py)
 for s in "${scripts[@]}"; do
   s="${s%.py}"

@@ -316,7 +316,7 @@ nb.md(r"""
 
 Informe siempre el tamaño del efecto con su intervalo, revise los residuos y no confunda asociación con causalidad.
 
-**Anterior:** [06 Visualización](06-visualizacion.ipynb) · **Siguiente:** 08 Datos vectoriales con geopandas *(en preparación)*.
+**Anterior:** [06 Visualización](06-visualizacion.ipynb) · **Siguiente:** [08 Datos vectoriales con geopandas](08-geopandas.ipynb).
 
 ## Para profundizar
 

@@ -185,13 +185,69 @@ nb.md(r"""
 - **`indicator=True`** agrega la columna `_merge`, que dice de qué tabla vino cada fila. Con ella se investigan los registros que no encontraron pareja.
 """)
 
+nb.md(r"""
+### ¿Por qué hay registros sin pareja?
+
+Antes de seguir, mire **de qué fuente** vienen los registros que no encontraron municipio:
+""")
+
+nb.code(r"""
+cruce.groupby("fuente")["_merge"].value_counts().unstack()[["both", "left_only"]]
+""")
+
+nb.md(r"""
+En 2019–2024 casi todo encuentra pareja, pero en **2025 la mitad de los registros no la encuentra**. Mire los valores de la columna en el orden del archivo:
+""")
+
+nb.code(r"""
+n25 = e["fuente"] == "2343-nuqp"
+codigos = pd.to_numeric(e.loc[n25, "divipola"], errors="coerce")
+print(e.loc[n25, ["fecha", "departamento", "municipio", "divipola"]].head(6).to_string())
+print(f"\nDiferencia de 1 con el registro anterior: {(codigos.diff() == 1).mean():.0%} de las filas")
+""")
+
+nb.md(r"""
+Becerril tiene su código correcto (20045), pero los registros siguientes llevan 20046, 20047, 20048…: el número **aumenta de uno en uno**, como cuando se arrastra una celda en una hoja de cálculo. En el conjunto de 2025, buena parte de la columna `codificaci_n_segun_divipola` es un consecutivo y no un código DIVIPOLA.
+
+Lo grave es lo que no se ve: si un consecutivo coincide por azar con un código real (20048 podría existir), el registro se asignaría a otro municipio **sin ningún aviso**. La defensa es **validar una columna contra otra** que diga lo mismo por otro camino. Aquí, el nombre del municipio:
+""")
+
+nb.code(r"""
+cruce["mismo_nombre"] = cruce["municipio"] == cruce["municipio_dane"].map(normalizar)
+cruce[cruce["_merge"] == "both"].groupby("fuente")["mismo_nombre"].mean().round(3)
+""")
+
+nb.md(r"""
+Entre los registros que sí encontraron pareja, el nombre coincide en el 97 % de los casos en las tres fuentes (el resto son variantes como «CALI» frente a «SANTIAGO DE CALI»). Para 2025 el código no es confiable, así que lo reconstruimos a partir de los nombres de departamento y municipio. La función `asignar_divipola` del módulo [`ungrd.py`](https://github.com/mromerot/data.science/blob/main/python/utiles/ungrd.py) busca el nombre exacto dentro del departamento y, si no lo encuentra, prueba variantes: sin espacios, nombre contenido en el oficial y un diccionario de alias.
+""")
+
+nb.code(r"""
+from pathlib import Path
+import urllib.request
+
+if not Path("ungrd.py").exists():
+    urllib.request.urlretrieve(
+        "https://raw.githubusercontent.com/mromerot/data.science/main/python/utiles/ungrd.py", "ungrd.py")
+import ungrd
+
+divipola["departamento_dane"] = divipola["dpto"]
+e.loc[n25, "divipola"] = ungrd.asignar_divipola(e.loc[n25, "departamento"], e.loc[n25, "municipio"], divipola)
+
+cruce = e.merge(divipola[["divipola", "municipio_dane", "latitud", "longitud"]],
+                on="divipola", how="left", validate="many_to_one", indicator=True)
+cruce["mismo_nombre"] = cruce["municipio"] == cruce["municipio_dane"].map(normalizar)
+print(cruce[cruce["_merge"] == "both"].groupby("fuente")["mismo_nombre"].mean().round(3))
+cruce["_merge"].value_counts()
+""")
+
+
 nb.code(r"""
 sin_pareja = cruce[cruce["_merge"] == "left_only"]
 sin_pareja.groupby(["municipio", "divipola"]).size().sort_values(ascending=False).head(8)
 """)
 
 nb.md(r"""
-Los registros sin pareja **no son un error del cruce**: son reportes de nivel departamental (municipio `DEPARTAMENTO`, código `000XX`), áreas no municipalizadas y hasta un reporte en Perú. Decida qué hacer con ellos según la pregunta. Para mapas municipales se excluyen; para totales nacionales se conservan.
+Los registros que siguen sin pareja **no son un error del cruce**: son reportes de nivel departamental (municipio `DEPARTAMENTO`), áreas no municipalizadas y nombres que no se pudieron asignar. Decida qué hacer con ellos según la pregunta. Para mapas municipales se excluyen; para totales nacionales se conservan.
 
 :::{warning} Error frecuente: un `merge` que multiplica filas
 Si la tabla de la derecha tiene la clave repetida, cada fila de la izquierda se duplica, y las sumas salen infladas sin ningún aviso. Compare siempre `len()` antes y después, o use `validate=`.
@@ -352,7 +408,7 @@ nb.md(r"""
 | Apilar años | `rename` + `concat` | Renombre antes; revise las categorías por fuente. |
 | Armonizar categorías | normalizar + diccionario | Son decisiones de análisis: escríbalas. |
 | Resumir | `groupby().agg(nombre=(col, func))` | `transform` devuelve el tamaño original. |
-| Cruzar | `merge(how=, validate=, indicator=)` | Revise los registros sin pareja y el número de filas. |
+| Cruzar | `merge(how=, validate=, indicator=)` | Revise los registros sin pareja y el número de filas; valide la llave contra otra columna (el nombre). |
 | Ancho y largo | `pivot_table`, `melt`, `crosstab` | Largo para gráficos y modelos, ancho para leer. |
 | Tiempo | `resample`, `rolling`, `shift` | La fecha va en el índice. |
 

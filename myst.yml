@@ -62,6 +62,11 @@ project:
         - file: python/05-pandas-transformar-combinar.ipynb
         - file: python/06-visualizacion.ipynb
         - file: python/07-estadistica-modelos.ipynb
+        - file: python/08-geopandas.ipynb
+        - file: python/09-raster.ipynb
+        - file: python/10-xarray-netcdf.ipynb
+        - file: python/11-dask-nube.ipynb
+        - file: python/12-xclim-extremos.ipynb
     - title: MyST Markdown
       children:
         - file: myst/config-myst.md

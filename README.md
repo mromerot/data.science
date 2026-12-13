@@ -35,9 +35,9 @@ Agentes de IA para analizar datos: planes, artefactos, reglas, MCP, CLI y SDK.
 
 :::{card} 🐍 Python
 :link: python/00-python.md
-:footer: Cursos recomendados y 7 cuadernos
+:footer: Cursos recomendados y 12 cuadernos
 
-De los fundamentos a pandas, visualización y estadística, rumbo a clima, datos geoespaciales y riesgo.
+De los fundamentos a pandas y estadística, y de ahí a datos geoespaciales, xarray, Dask y extremos climáticos.
 :::
 
 :::{card} 📝 MyST Markdown
