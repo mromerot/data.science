@@ -2,17 +2,74 @@
 
 Este proyecto es un libro reproducible que compila recursos y tutoriales relacionados con la ciencia de datos.
 
-Está hecho con [MyST Markdown](https://mystmd.org/) empleando herramientas basadas en Python, R, Markdown, Google Colab, Jupiter notebook, VS Code, Hugging Face, Github, bases de datos, Myst, Quarto y QGIS.
+Está hecho con [MyST Markdown](https://mystmd.org/) empleando herramientas basadas en Python, R, Markdown, Google Colab, Jupyter Notebook, VS Code, Antigravity, Hugging Face, GitHub, bases de datos, MyST, Quarto y QGIS.
 
-Tiene el proposito de documentar y compartir recursos, ejercicios y pruebas con estas herramientas aplicadas a analizar y visualizar datos potenciadas con el uso de asistentes de IA.
+Tiene el propósito de documentar y compartir recursos, ejercicios y pruebas con estas herramientas aplicadas a analizar y visualizar datos, potenciadas con el uso de asistentes de IA.
 
 Si tienes alguna duda, sugerencia o quieres contribuir, no dudes en contactarme o abrir un issue en el repositorio.
 
-:::{card} 📊 **Google Colab**
+## Secciones
+
+::::{grid} 1 2 2 3
+
+:::{card} 📊 Google Colab
 :link: google-colab/01-Introduccion-Colab.ipynb
-Aprende cómo ejecutar cuadernos Jupyter en la nube con Colab.
+:footer: 6 capítulos
+
+Cuadernos Jupyter en la nube, asistentes de IA y Colab desde VS Code.
 :::
+
+:::{card} 🧑‍💻 VS Code
+:link: vscode/01-vscode.md
+:footer: 8 capítulos
+
+Editor, extensiones, Python y Jupyter, depuración, Git y escritura.
+:::
+
+:::{card} 🚀 Antigravity
+:link: antigravity/01-antigravity.md
+:footer: 5 capítulos y 1 práctica
+
+Agentes de IA para analizar datos: planes, artefactos, reglas, MCP, CLI y SDK.
+:::
+
+:::{card} 🐍 Python
+:link: python/00-python.md
+:footer: Cursos recomendados y 7 cuadernos
+
+De los fundamentos a pandas, visualización y estadística, rumbo a clima, datos geoespaciales y riesgo.
+:::
+
+:::{card} 📝 MyST Markdown
+:link: myst/config-myst.md
+:footer: 9 capítulos
+
+Configurar, escribir y publicar libros y cuadernos reproducibles.
+:::
+
+:::{card} 🤗 Hugging Face
+:link: hugging-face/01-hugging-face.md
+:footer: 4 capítulos
+
+Modelos, datasets y Spaces de IA abiertos, con un caso aplicado.
+:::
+
+:::{card} 🛰️ Google Earth Engine
+:link: gee/gee.md
+:footer: 20 videos
+
+Gestión y análisis de datos espaciales en la nube con GEE y geemap.
+:::
+
+:::{card} 🗺️ QGIS
+:link: qgis/qgis.md
+:footer: En preparación
+
+Sistema de información geográfica de escritorio, libre y abierto.
+:::
+
+::::
 
 **Mauricio Romero**
 
-<https://mromerot.github.io/web/>
+<https://mromerot.github.io/>

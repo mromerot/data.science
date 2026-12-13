@@ -58,6 +58,10 @@ project:
         - file: python/01-fundamentos.ipynb
         - file: python/02-programacion.ipynb
         - file: python/03-numpy.ipynb
+        - file: python/04-pandas-leer-limpiar.ipynb
+        - file: python/05-pandas-transformar-combinar.ipynb
+        - file: python/06-visualizacion.ipynb
+        - file: python/07-estadistica-modelos.ipynb
     - title: MyST Markdown
       children:
         - file: myst/config-myst.md

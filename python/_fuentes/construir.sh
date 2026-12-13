@@ -6,6 +6,7 @@ AQUI="$(cd "$(dirname "$0")" && pwd)"
 RAIZ="$(cd "$AQUI/../.." && pwd)"
 TMP="$(mktemp -d)"
 cd "$AQUI"
+cp "$AQUI/../utiles/"*.py "$TMP/"
 scripts=("$@"); [ ${#scripts[@]} -eq 0 ] && scripts=(c[0-9][0-9]_*.py)
 for s in "${scripts[@]}"; do
   s="${s%.py}"

@@ -147,7 +147,7 @@ Los cuadernos siguen la progresión del [Curso de R](https://mromerot.github.io/
 | Bloque | Cuadernos |
 | --- | --- |
 | **1. Fundamentos** | [01 Fundamentos de Python](01-fundamentos.ipynb) · [02 Programación](02-programacion.ipynb) · [03 NumPy](03-numpy.ipynb) |
-| **2. Datos tabulares** *(en preparación)* | 04 pandas I: leer, explorar y limpiar · 05 pandas II: transformar y combinar · 06 Visualización · 07 Estadística y modelos |
+| **2. Datos tabulares** | [04 pandas I: leer, explorar y limpiar](04-pandas-leer-limpiar.ipynb) · [05 pandas II: transformar y combinar](05-pandas-transformar-combinar.ipynb) · [06 Visualización](06-visualizacion.ipynb) · [07 Estadística y modelos](07-estadistica-modelos.ipynb) |
 | **3. Geoespacial y clima** *(en preparación)* | 08 Vectores con geopandas · 09 Ráster con rasterio y rioxarray · 10 xarray y NetCDF · 11 Dask y datos en la nube · 12 Índices de extremos climáticos |
 | **4. Proyecto** *(en preparación)* | 13 Proyecto reproducible |
 
