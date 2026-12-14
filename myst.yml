@@ -67,6 +67,7 @@ project:
         - file: python/10-xarray-netcdf.ipynb
         - file: python/11-dask-nube.ipynb
         - file: python/12-xclim-extremos.ipynb
+        - file: python/13-proyecto-reproducible.ipynb
     - title: MyST Markdown
       children:
         - file: myst/config-myst.md

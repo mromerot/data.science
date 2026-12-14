@@ -149,7 +149,7 @@ Los cuadernos siguen la progresión del [Curso de R](https://mromerot.github.io/
 | **1. Fundamentos** | [01 Fundamentos de Python](01-fundamentos.ipynb) · [02 Programación](02-programacion.ipynb) · [03 NumPy](03-numpy.ipynb) |
 | **2. Datos tabulares** | [04 pandas I: leer, explorar y limpiar](04-pandas-leer-limpiar.ipynb) · [05 pandas II: transformar y combinar](05-pandas-transformar-combinar.ipynb) · [06 Visualización](06-visualizacion.ipynb) · [07 Estadística y modelos](07-estadistica-modelos.ipynb) |
 | **3. Geoespacial y clima** | [08 Datos vectoriales con geopandas](08-geopandas.ipynb) · [09 Ráster con rasterio y rioxarray](09-raster.ipynb) · [10 xarray y NetCDF](10-xarray-netcdf.ipynb) · [11 Dask y datos en la nube](11-dask-nube.ipynb) · [12 Índices de extremos climáticos con xclim](12-xclim-extremos.ipynb) |
-| **4. Proyecto** *(en preparación)* | 13 Proyecto reproducible |
+| **4. Proyecto** | [13 Proyecto reproducible](13-proyecto-reproducible.ipynb) |
 
 **Cómo combinar los cuadernos con los cursos:** haga el bloque 1 de esta sección y luego el curso 1 (Pythia, en español). Los bloques 2 y 3 de esta sección siguen el orden de los cursos 2 y 3, con datos de Colombia.
 

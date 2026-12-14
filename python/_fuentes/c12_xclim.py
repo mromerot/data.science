@@ -398,7 +398,7 @@ nb.md(r"""
 | Unidades | Umbrales con unidades; `convert_units_to` |
 | Tendencias | Mann-Kendall y Sen por índice y ciudad |
 
-**Anterior:** [11 Dask y datos en la nube](11-dask-nube.ipynb) · **Siguiente:** 13 Proyecto reproducible *(en preparación)*.
+**Anterior:** [11 Dask y datos en la nube](11-dask-nube.ipynb) · **Siguiente:** [13 Proyecto reproducible](13-proyecto-reproducible.ipynb).
 
 ## Para profundizar
 
