@@ -104,4 +104,5 @@ site:
     favicon: images/favicon.png
     style: estilo/datascience.css
   parts:
+    navbar_end: estilo/barra_superior.md
     primary_sidebar_footer: estilo/pie_sidebar.md

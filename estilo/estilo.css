@@ -297,3 +297,9 @@ figcaption, article figcaption p { font-size: 14.4px; line-height: 1.55; }
    Íconos de amenaza en el sidebar (como los del CLIMAAX Handbook)
    -------------------------------------------------------------------------- */
 /* ICONOS */
+
+/* acceso directo al portal mromerot.github.io (hexágono del portal), parte navbar_end */
+:is(.myst-navbar-end, .myst-primary-sidebar-navbar-end) a[href="https://mromerot.github.io/"] { display: inline-flex; vertical-align: middle; width: 2.1rem; height: 2.1rem; margin-right: .5rem; border-radius: 999px; font-size: 0; color: transparent; text-decoration: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 36'%3E%3Cg fill='none' stroke='%23E77500' stroke-width='2.4' stroke-linejoin='round'%3E%3Cpath d='M16 2 30 10v16l-14 8L2 26V10z'/%3E%3Cpath d='M16 10l7 4v8l-7 4-7-4v-8z'/%3E%3C/g%3E%3C/svg%3E") center / 1.15rem no-repeat; border: 1px solid transparent; transition: border-color .2s, transform .2s; }
+:is(.myst-navbar-end, .myst-primary-sidebar-navbar-end) a[href="https://mromerot.github.io/"] > svg { display: none; }
+:is(.myst-navbar-end, .myst-primary-sidebar-navbar-end) a[href="https://mromerot.github.io/"]:is(:hover,:focus-visible) { border-color: #E77500; transform: rotate(30deg); }
+@media (prefers-reduced-motion: reduce) { :is(.myst-navbar-end, .myst-primary-sidebar-navbar-end) a[href="https://mromerot.github.io/"]:is(:hover,:focus-visible) { transform: none; } }
