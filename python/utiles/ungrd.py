@@ -94,17 +94,20 @@ def asignar_divipola(departamento: pd.Series, municipio: pd.Series, divipola: pd
     return pares.merge(unicos, on=["d", "m"], how="left")["cod"].set_axis(departamento.index)
 
 
-def cargar_emergencias(cache: str | Path = "datos/emergencias_2019_2025.parquet") -> pd.DataFrame:
+def cargar_emergencias(cache: str | Path = "datos/emergencias_2019_2025_v2.parquet") -> pd.DataFrame:
     """Une las emergencias 2019–2025 en una sola tabla con columnas comunes.
 
     La primera vez descarga de datos.gov.co (unos segundos) y guarda una copia en `cache`.
+    Quita las filas crudas idénticas: el conjunto 2019–2022 (wwkg-r6te) trae 9 170, casi
+    todas de 2022 (ver el cuaderno 06 de Fundamentos). La caché `_v2` ya viene sin ellas.
     """
     cache = Path(cache)
     if cache.exists():
         return pd.read_parquet(cache)
     partes = []
     for id_, renombrar in FUENTES_EMERGENCIAS.items():
-        d = pd.read_csv(SOCRATA.format(id=id_), dtype=str).rename(columns=renombrar)
+        d = pd.read_csv(SOCRATA.format(id=id_), dtype=str)
+        d = d.drop_duplicates().rename(columns=renombrar)     # duplicados exactos sobre todas las columnas crudas
         d = d[COLUMNAS].assign(fuente=id_)
         partes.append(d)
     e = pd.concat(partes, ignore_index=True)

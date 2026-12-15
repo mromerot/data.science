@@ -23,7 +23,7 @@ ayuda_colab(nb)
 nb.md(r"""
 ## 1. De reportes a una tabla departamento × mes
 
-Partimos de los reportes 2019–2025. Primero quitamos los duplicados exactos del conjunto 2019–2022 (cuaderno 06). Luego contamos los reportes por departamento y mes, y **completamos con ceros** los meses sin reportes: un mes sin emergencias también es un dato, y los rezagos de la sección 3 necesitan una serie sin huecos.
+Partimos de los reportes 2019–2025; el módulo `ungrd` ya quita las filas duplicadas del conjunto 2019–2022 (cuaderno 06). Contamos los reportes por departamento y mes, y **completamos con ceros** los meses sin reportes: un mes sin emergencias también es un dato, y los rezagos de la sección 3 necesitan una serie sin huecos.
 """)
 
 nb.code(CARGAR_UNGRD + r"""
@@ -31,7 +31,6 @@ import numpy as np
 import pandas as pd
 
 e = ungrd.cargar_emergencias()
-e = e[~(e.duplicated() & (e["fuente"] == "wwkg-r6te"))]           # duplicados de 2019–2022
 e = e[e["departamento"] != "PERU"]
 e["mes"] = e["fecha"].dt.to_period("M").dt.to_timestamp()
 

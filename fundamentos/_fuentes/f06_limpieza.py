@@ -250,7 +250,7 @@ pd.DataFrame({"reportes": anios.value_counts(), "duplicados": anios[dup_completo
 """)
 
 nb.md(r"""
-Los duplicados se concentran en 2022: casi dos de cada tres filas de ese año repiten otra. Sin este paso, 2022 aparecería como el año con más emergencias del periodo, con más del triple que los años vecinos, y cualquier análisis de tendencia saldría equivocado. Se eliminan, y el hallazgo se anota para informar al publicador del conjunto.
+Los duplicados se concentran en 2022: casi dos de cada tres filas de ese año repiten otra. Sin este paso, 2022 aparecería como el año con más emergencias del periodo, con unas tres veces los reportes de los años vecinos, y cualquier análisis de tendencia saldría equivocado. Se eliminan, y el hallazgo se anota para informar al publicador del conjunto.
 """)
 
 nb.code(r"""

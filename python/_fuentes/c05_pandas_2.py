@@ -40,7 +40,9 @@ columnas = ["fecha", "departamento", "municipio", "divipola", "evento",
 partes = []
 for id_, cambios in renombrar.items():
     d = pd.read_csv(BASE.format(id=id_), dtype=str)          # todo como texto: decidimos los tipos después
-    print(f"{id_}: {d.shape[0]:>6,} filas, {d.shape[1]} columnas")
+    repetidas = d.duplicated().sum()                          # filas idénticas en TODAS las columnas crudas
+    d = d.drop_duplicates()
+    print(f"{id_}: {d.shape[0]:>6,} filas, {d.shape[1]} columnas ({repetidas:,} duplicadas eliminadas)")
     partes.append(d.rename(columns=cambios)[columnas].assign(fuente=id_))
 
 e = pd.concat(partes, ignore_index=True)
@@ -48,6 +50,8 @@ e.shape
 """)
 
 nb.md(r"""
+Antes de unir se quitan las filas **idénticas en todas sus columnas**. El conjunto 2019–2022 trae miles, casi todas de 2022: sin este paso, 2022 parecería tener el triple de emergencias que los años vecinos. Se hace sobre la tabla cruda completa, porque dos reportes distintos pueden coincidir en las pocas columnas que conservamos (el cuaderno [06 de Fundamentos](../fundamentos/06-limpieza-datos.ipynb) lo explica en detalle).
+
 `pd.concat` apila las tablas alineando las columnas **por nombre**. Por eso primero hay que renombrar: sin `rename`, la columna `muertos` de 2025 y la columna `fallecidos` de 2019 quedarían separadas, cada una llena de vacíos en los años que no le corresponden.
 
 ### Tipos
@@ -142,7 +146,7 @@ anual
 """)
 
 nb.md(r"""
-La tabla ya muestra el clima: **2022**, año de La Niña, multiplicó por tres o más las inundaciones y los movimientos en masa, y **2024**, al final de El Niño 2023–2024, tuvo el récord de incendios forestales.
+La tabla ya muestra el clima: en los años de La Niña (2020–2022) crecen las inundaciones y los movimientos en masa, con el pico en **2022** (unas 2,5 veces las inundaciones y 3,5 veces los movimientos en masa de 2019), y **2024**, al final de El Niño 2023–2024, tuvo el récord de incendios forestales.
 
 `transform` devuelve un resultado **del mismo tamaño que la tabla original**. Sirve, por ejemplo, para calcular la proporción que representa cada fila dentro de su grupo:
 """)
@@ -355,7 +359,7 @@ nb.code(r"""
 from pathlib import Path
 
 Path("datos").mkdir(exist_ok=True)
-e.drop(columns="anio").to_parquet("datos/emergencias_2019_2025.parquet", index=False)
+e.drop(columns="anio").to_parquet("datos/emergencias_2019_2025_v2.parquet", index=False)
 print(f"{len(e):,} emergencias, {e['fecha'].min():%Y-%m-%d} a {e['fecha'].max():%Y-%m-%d}")
 """)
 

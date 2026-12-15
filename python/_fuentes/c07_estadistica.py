@@ -44,7 +44,7 @@ m.groupby("fase", observed=True)["incendios"].agg(["size", "mean", "median"]).ro
 """)
 
 nb.md(r"""
-La media de incendios en meses de El Niño (392) duplica la de los meses neutrales y es más del doble que en La Niña. ¿Puede ser azar? Para responder, primero hay que conocer la forma de los datos.
+La media de incendios en meses de El Niño (388) es 1,7 veces la de los meses neutrales (233) y más de cuatro veces la de La Niña (85). ¿Puede ser azar? Para responder, primero hay que conocer la forma de los datos.
 
 ## 1. Distribuciones
 
@@ -82,7 +82,7 @@ fig.tight_layout()
 """)
 
 nb.md(r"""
-La curva de excedencia muestra que el ajuste reproduce bien el centro, pero **subestima la cola**: predice que el 0,9 % de las emergencias supera las 1000 familias, cuando en realidad lo hace el 2,2 %. El gráfico Q-Q compara los cuantiles de los datos con los de la distribución teórica. Si los puntos siguieran la recta, la lognormal sería perfecta. Aquí se ve la escalera de los valores enteros (1, 2, 3 familias) y colas que se apartan: el ajuste es **útil para ordenar magnitudes**, pero no para extrapolar eventos extremos. Para extremos se usa la teoría de valores extremos (`stats.genextreme`, `stats.genpareto`).
+La curva de excedencia muestra que el ajuste reproduce bien el centro, pero **subestima la cola**: predice que el 1 % de las emergencias supera las 1000 familias, cuando en realidad lo hace cerca del 2,5 %. El gráfico Q-Q compara los cuantiles de los datos con los de la distribución teórica. Si los puntos siguieran la recta, la lognormal sería perfecta. Aquí se ve la escalera de los valores enteros (1, 2, 3 familias) y colas que se apartan: el ajuste es **útil para ordenar magnitudes**, pero no para extrapolar eventos extremos. Para extremos se usa la teoría de valores extremos (`stats.genextreme`, `stats.genpareto`).
 
 ## 2. Pruebas de hipótesis
 
@@ -114,7 +114,7 @@ print("Welch (El Niño contra el resto):", stats.ttest_ind(nino, resto, equal_va
 """)
 
 nb.md(r"""
-Los datos no son normales (Shapiro: *p* muy pequeño), así que confiamos más en las pruebas no paramétricas. Ninguna de las pruebas simples alcanza el umbral de 0,05: Kruskal-Wallis da *p* ≈ 0,10 y las comparaciones de El Niño contra el resto quedan entre 0,03 y 0,04, sin margen. ¿Por qué tan poca evidencia si la media se duplica? Por la **estacionalidad**: un mes de El Niño en mayo puede tener menos incendios que un mes neutral en febrero. Las pruebas simples no controlan esa variable; los modelos de la sección 4 sí.
+Los datos no son normales (Shapiro: *p* muy pequeño), así que confiamos más en las pruebas no paramétricas. Kruskal-Wallis da *p* ≈ 0,006 y Mann-Whitney, de El Niño contra el resto, *p* ≈ 0,01: los datos son poco compatibles con «no hay diferencia». Pero estas pruebas simples dejan dos cosas por fuera. La primera es la **estacionalidad**: un mes de El Niño en mayo puede tener menos incendios que un mes neutral en febrero, así que parte de la diferencia (o de su ocultamiento) depende de en qué meses cayó cada fase. La segunda es la dependencia entre meses consecutivos, que se trata en el recuadro siguiente. Los modelos de la sección 4 controlan ambas.
 
 :::{warning} Error frecuente: «*p* > 0,05, entonces no hay efecto»
 Un valor *p* alto no prueba que no haya efecto: puede faltar información (pocos meses) o sobrar ruido (estacionalidad). Informe siempre el **tamaño del efecto** con su intervalo de confianza, no solo el *p*. Además, los meses consecutivos se parecen entre sí (**autocorrelación**). Eso hace que los valores *p* de pruebas que suponen independencia salgan más optimistas de lo debido.
@@ -220,7 +220,7 @@ print(f"Binomial negativa: cada +1 °C de ONI multiplica los incendios esperados
 """)
 
 nb.md(r"""
-Tres modelos distintos coinciden: **cada grado de ONI se asocia con 1,6 a 1,7 veces más incendios forestales reportados**, después de quitar la estacionalidad. Es una asociación estadística en 84 meses, con un solo El Niño fuerte (2023–2024). Para hablar de causa hacen falta el mecanismo físico (menos lluvia y más temperatura), más años de datos y variables de confusión como los cambios en el registro de reportes.
+Tres modelos distintos coinciden: **cada grado de ONI se asocia con unas 2 veces más incendios forestales reportados** (entre 1,99 y 2,03 según el modelo), después de quitar la estacionalidad. Es una asociación estadística en 84 meses, con un solo El Niño fuerte (2023–2024). Para hablar de causa hacen falta el mecanismo físico (menos lluvia y más temperatura), más años de datos y variables de confusión como los cambios en el registro de reportes.
 
 ## 5. Tendencias: Mann-Kendall y pendiente de Sen
 

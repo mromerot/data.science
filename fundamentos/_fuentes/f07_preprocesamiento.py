@@ -23,7 +23,7 @@ ayuda_colab(nb)
 nb.md(r"""
 ## 1. Los datos
 
-Usamos el módulo `ungrd` del libro, que une los reportes de 2019 a 2025. En el cuaderno 06 vimos que el conjunto 2019–2022 trae miles de filas duplicadas, así que nos quedamos con 2023–2025, cuyas fuentes no las tienen.
+Usamos el módulo `ungrd` del libro, que une los reportes de 2019 a 2025. Nos quedamos con 2023–2025: tres años recientes bastan, y entrenar con 2023–2024 y probar con 2025 simula usar el modelo en un año nuevo.
 """)
 
 nb.code(CARGAR_UNGRD + r"""

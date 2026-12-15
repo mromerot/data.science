@@ -70,7 +70,7 @@ fig.tight_layout()
 
 nb.md(r"""
 :::{tip} Consejo: el título dice qué mirar
-Un buen título describe el gráfico; uno excelente dice la conclusión. Compare «Emergencias por año» con «2022 y 2024 concentran las emergencias del periodo». En informes técnicos use el segundo; en exploración, el primero basta.
+Un buen título describe el gráfico; uno excelente dice la conclusión. Compare «Emergencias por año» con «2024, año de El Niño, tuvo más emergencias que cualquier otro del periodo». En informes técnicos use el segundo; en exploración, el primero basta.
 :::
 
 ## 2. Elegir el gráfico según la pregunta
@@ -303,7 +303,7 @@ nb.solucion(r"""
    .plot(kind="bar", stacked=True, figsize=(8, 4), colormap="tab10", rot=0,
          title="Emergencias por año y tipo de evento", ylabel="Emergencias", xlabel=""))
 plt.legend(fontsize=8, bbox_to_anchor=(1, 1));
-# 2024 por los incendios forestales; 2022 por movimientos en masa e inundaciones (La Niña)
+# 2024, por los incendios forestales (El Niño 2023–2024); 2022 sube menos, por movimientos en masa e inundaciones (La Niña)
 """)
 
 nb.ejercicio(3, r"""
