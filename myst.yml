@@ -8,7 +8,7 @@ project:
   authors:
     - name: Mauricio Romero T.
   github: https://github.com/mromerot/data.science.git
-  exclude: ["estilo/**"]
+  exclude: ["estilo/**", "**/_fuentes/**"]
 
   # To autogenerate a Table of Contents, run "myst init --write-toc"
   #
@@ -68,6 +68,19 @@ project:
         - file: python/11-dask-nube.ipynb
         - file: python/12-xclim-extremos.ipynb
         - file: python/13-proyecto-reproducible.ipynb
+    - title: Fundamentos de programación y datos
+      children:
+        - file: fundamentos/00-programacion-y-datos.md
+        - file: fundamentos/01-linux-linea-comandos.ipynb
+        - file: fundamentos/02-estructuras-datos.ipynb
+        - file: fundamentos/03-programacion-orientada-objetos.ipynb
+        - file: fundamentos/04-sql.ipynb
+        - file: fundamentos/05-recopilacion-datos.ipynb
+        - file: fundamentos/06-limpieza-datos.ipynb
+        - file: fundamentos/07-preprocesamiento-datos.ipynb
+        - file: fundamentos/08-pipelines-etl-elt.ipynb
+        - file: fundamentos/09-almacenamiento-datos.ipynb
+        - file: fundamentos/10-ingenieria-caracteristicas.ipynb
     - title: MyST Markdown
       children:
         - file: myst/config-myst.md

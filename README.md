@@ -40,6 +40,13 @@ Agentes de IA para analizar datos: planes, artefactos, reglas, MCP, CLI y SDK.
 De los fundamentos a pandas y estadística, y de ahí a datos geoespaciales, xarray, Dask y extremos climáticos, hasta cerrar con un proyecto reproducible.
 :::
 
+:::{card} 🧩 Fundamentos de programación y datos
+:link: fundamentos/00-programacion-y-datos.md
+:footer: 10 cuadernos
+
+Línea de comandos, estructuras de datos, POO y SQL; recopilación, limpieza, ETL, almacenamiento e ingeniería de características, con ilustraciones interactivas.
+:::
+
 :::{card} 📝 MyST Markdown
 :link: myst/config-myst.md
 :footer: 9 capítulos

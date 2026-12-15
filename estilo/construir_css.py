@@ -15,6 +15,7 @@ ICONOS = {
     "VS Code": "vscode",
     "Antigravity": "antigravity",
     "Python": "python",
+    "Fundamentos de programación y datos": "fundamentos",
     "MyST Markdown": "myst",
     "Hugging Face": "huggingface",
     "Google Earth Engine": "gee",
