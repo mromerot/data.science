@@ -86,6 +86,7 @@ project:
         - file: aprendizaje/00-aprendizaje-automatico-e-ia.md
         - file: aprendizaje/01-supervisado-evaluacion.ipynb
         - file: aprendizaje/02-clasificacion.ipynb
+        - file: aprendizaje/03-arboles-ensambles.ipynb
     - title: MyST Markdown
       children:
         - file: myst/config-myst.md

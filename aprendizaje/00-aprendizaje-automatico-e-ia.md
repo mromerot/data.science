@@ -23,7 +23,7 @@ La ruta cubre los temas de los programas de referencia en ciencia de datos aplic
 | --- | --- | --- | --- |
 | 01 | [Aprendizaje supervisado y evaluación](01-supervisado-evaluacion.ipynb) | ¿Cómo sé si un modelo predice bien datos que nunca vio? | Disponible |
 | 02 | [Clasificación](02-clasificacion.ipynb) | ¿Cómo predigo una categoría y qué métricas no engañan? | Disponible |
-| 03 | Árboles y ensambles | ¿Cómo combinan muchos árboles para predecir mejor? | En preparación |
+| 03 | [Árboles y ensambles](03-arboles-ensambles.ipynb) | ¿Cómo combinan muchos árboles para predecir mejor? | Disponible |
 | 04 | Aprendizaje no supervisado | ¿Qué grupos y estructuras hay en datos sin etiquetas? | En preparación |
 | 05 | Redes y grafos | ¿Qué nodos son centrales y qué comunidades forman? | En preparación |
 | 06 | Series de tiempo | ¿Cómo pronostico con modelos AR, ARMA y ARIMA? | En preparación |

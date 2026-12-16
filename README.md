@@ -49,9 +49,9 @@ Línea de comandos, estructuras de datos, POO y SQL; recopilación, limpieza, ET
 
 :::{card} 🤖 Aprendizaje automático e IA
 :link: aprendizaje/00-aprendizaje-automatico-e-ia.md
-:footer: 2 cuadernos (ruta de 10)
+:footer: 3 cuadernos (ruta de 10)
 
-Modelos supervisados y su evaluación rigurosa: regresión, verosimilitud, enfoque bayesiano, regularización, validación cruzada y bootstrap; clasificación con logística, k-NN y Bayes, curvas ROC y calibración.
+Modelos supervisados y su evaluación rigurosa: regresión, verosimilitud, enfoque bayesiano, regularización, validación cruzada y bootstrap; clasificación con logística, k-NN y Bayes, curvas ROC y calibración; árboles, bosques aleatorios y boosting.
 :::
 
 :::{card} 📝 MyST Markdown
