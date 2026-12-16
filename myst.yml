@@ -81,6 +81,10 @@ project:
         - file: fundamentos/08-pipelines-etl-elt.ipynb
         - file: fundamentos/09-almacenamiento-datos.ipynb
         - file: fundamentos/10-ingenieria-caracteristicas.ipynb
+    - title: Aprendizaje automático e IA
+      children:
+        - file: aprendizaje/00-aprendizaje-automatico-e-ia.md
+        - file: aprendizaje/01-supervisado-evaluacion.ipynb
     - title: MyST Markdown
       children:
         - file: myst/config-myst.md

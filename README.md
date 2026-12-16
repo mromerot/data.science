@@ -47,6 +47,13 @@ De los fundamentos a pandas y estadística, y de ahí a datos geoespaciales, xar
 Línea de comandos, estructuras de datos, POO y SQL; recopilación, limpieza, ETL, almacenamiento e ingeniería de características, con ilustraciones interactivas.
 :::
 
+:::{card} 🤖 Aprendizaje automático e IA
+:link: aprendizaje/00-aprendizaje-automatico-e-ia.md
+:footer: 1 cuaderno (ruta de 10)
+
+Modelos supervisados y su evaluación rigurosa: regresión, verosimilitud, enfoque bayesiano, regularización, validación cruzada y bootstrap.
+:::
+
 :::{card} 📝 MyST Markdown
 :link: myst/config-myst.md
 :footer: 9 capítulos
