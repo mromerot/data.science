@@ -356,7 +356,7 @@ nb.md(r"""
 | Archivos | `pathlib.Path`, `with ... open(...)` y `encoding="utf-8"`. |
 | Módulos | Funciones reutilizables en un `.py` que se importa. |
 
-**Anterior:** [01 Fundamentos](01-fundamentos.ipynb) · **Siguiente:** [03 NumPy](03-numpy.ipynb).
+**Anterior:** [01 Fundamentos](01-fundamentos.ipynb) · **Siguiente:** [02.1 Paquetes, ayuda y estilo](02-1-paquetes-ayuda-estilo.ipynb).
 
 ## Para profundizar
 

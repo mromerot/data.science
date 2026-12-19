@@ -272,7 +272,7 @@ nb.md(r"""
 | *Broadcasting* | Se comparan las formas desde la derecha; son compatibles si son iguales o una es 1. |
 | Aleatoriedad | `np.random.default_rng(semilla)` para que el resultado se pueda repetir. |
 
-**Anterior:** [02 Programación](02-programacion.ipynb) · **Siguiente:** [04 pandas I](04-pandas-leer-limpiar.ipynb).
+**Anterior:** [02.1 Paquetes, ayuda y estilo](02-1-paquetes-ayuda-estilo.ipynb) · **Siguiente:** [04 pandas I](04-pandas-leer-limpiar.ipynb).
 
 ## Para profundizar
 

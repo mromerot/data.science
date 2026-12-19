@@ -11,7 +11,7 @@ date: 2026-12-12
 Para quien ya sabe lo básico de Python y quiere pasar a datos climáticos, geoespaciales y de gestión del riesgo: xarray, NetCDF, ráster, Dask y datos en la nube. La sección tiene dos partes:
 
 - **Cursos recomendados:** una selección de cursos abiertos, publicados con MyST y verificados en diciembre de 2026.
-- **Cuadernos propios:** trece cuadernos que se abren en Google Colab y van de lo básico a lo avanzado, con datos de Colombia.
+- **Cuadernos propios:** catorce cuadernos que se abren en Google Colab y van de lo básico a lo avanzado, con datos de Colombia.
 :::
 
 ## Cómo se eligieron los cursos
@@ -146,7 +146,7 @@ Los cuadernos siguen la progresión del [Curso de R](https://mromerot.github.io/
 
 | Bloque | Cuadernos |
 | --- | --- |
-| **1. Fundamentos** | [01 Fundamentos de Python](01-fundamentos.ipynb) · [02 Programación](02-programacion.ipynb) · [03 NumPy](03-numpy.ipynb) |
+| **1. Fundamentos** | [01 Fundamentos de Python](01-fundamentos.ipynb) · [02 Programación](02-programacion.ipynb) · [02.1 Paquetes, ayuda y estilo](02-1-paquetes-ayuda-estilo.ipynb) · [03 NumPy](03-numpy.ipynb) |
 | **2. Datos tabulares** | [04 pandas I: leer, explorar y limpiar](04-pandas-leer-limpiar.ipynb) · [05 pandas II: transformar y combinar](05-pandas-transformar-combinar.ipynb) · [06 Visualización](06-visualizacion.ipynb) · [07 Estadística y modelos](07-estadistica-modelos.ipynb) |
 | **3. Geoespacial y clima** | [08 Datos vectoriales con geopandas](08-geopandas.ipynb) · [09 Ráster con rasterio y rioxarray](09-raster.ipynb) · [10 xarray y NetCDF](10-xarray-netcdf.ipynb) · [11 Dask y datos en la nube](11-dask-nube.ipynb) · [12 Índices de extremos climáticos con xclim](12-xclim-extremos.ipynb) |
 | **4. Proyecto** | [13 Proyecto reproducible](13-proyecto-reproducible.ipynb) |

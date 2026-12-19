@@ -242,6 +242,8 @@ nb.md(r"""
   - cuatro espacios de sangría;
   - espacios alrededor de `=` en las asignaciones;
   - líneas de no más de 79 a 99 caracteres.
+
+La instalación de paquetes, los comentarios y la guía de estilo completa están en [02.1 Paquetes, ayuda y estilo](02-1-paquetes-ayuda-estilo.ipynb).
 """)
 
 nb.code(r"""
