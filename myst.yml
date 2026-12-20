@@ -4,7 +4,7 @@ project:
   id: 25dff7c5-7adc-40df-8ee9-9bbcb09ca0d3
   title: Herramientas de ciencia de datos
   # description:
-  keywords: [data science, Python, R, Myst, Jupyter, notebooks, Google Colab, VS Code, Hugging Face, Qgis]
+  keywords: [data science, Python, R, Myst, Jupyter, notebooks, Google Colab, VS Code, Docker, Hugging Face, Qgis]
   authors:
     - name: Mauricio Romero T.
   github: https://github.com/mromerot/data.science.git
@@ -52,6 +52,11 @@ project:
         - file: antigravity/04-reglas-skills-mcp.md
         - file: antigravity/05-cli-sdk.md
         - file: antigravity/06-practica-emergencias.ipynb
+    - title: Docker
+      children:
+        - file: docker/01-introduccion-docker.md
+        - file: docker/02-docker-vs-maquinas-virtuales.md
+        - file: docker/03-docker-en-ciencia-de-datos.md
     - title: Python
       children:
         - file: python/00-python.md

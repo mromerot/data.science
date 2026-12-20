@@ -2,7 +2,7 @@
 
 Este proyecto es un libro reproducible que compila recursos y tutoriales relacionados con la ciencia de datos.
 
-Está hecho con [MyST Markdown](https://mystmd.org/) empleando herramientas basadas en Python, R, Markdown, Google Colab, Jupyter Notebook, VS Code, Antigravity, Hugging Face, GitHub, bases de datos, MyST, Quarto y QGIS.
+Está hecho con [MyST Markdown](https://mystmd.org/) empleando herramientas basadas en Python, R, Markdown, Google Colab, Jupyter Notebook, VS Code, Antigravity, Docker, Hugging Face, GitHub, bases de datos, MyST, Quarto y QGIS.
 
 Tiene el propósito de documentar y compartir recursos, ejercicios y pruebas con estas herramientas aplicadas a analizar y visualizar datos, potenciadas con el uso de asistentes de IA.
 
@@ -31,6 +31,13 @@ Editor, extensiones, Python y Jupyter, depuración, Git y escritura.
 :footer: 5 capítulos y 1 práctica
 
 Agentes de IA para analizar datos: planes, artefactos, reglas, MCP, CLI y SDK.
+:::
+
+:::{card} 🐳 Docker
+:link: docker/01-introduccion-docker.md
+:footer: 3 capítulos
+
+Contenedores reproducibles: qué es Docker, comparación con máquinas virtuales y uso en ciencia de datos.
 :::
 
 :::{card} 🐍 Python

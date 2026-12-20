@@ -14,6 +14,7 @@ ICONOS = {
     "Google Colab": "colab",
     "VS Code": "vscode",
     "Antigravity": "antigravity",
+    "Docker": "docker",
     "Python": "python",
     "Fundamentos de programación y datos": "fundamentos",
     "Aprendizaje automático e IA": "aprendizaje",
