@@ -56,9 +56,9 @@ Línea de comandos, estructuras de datos, POO y SQL; recopilación, limpieza, ET
 
 :::{card} 🤖 Aprendizaje automático e IA
 :link: aprendizaje/00-aprendizaje-automatico-e-ia.md
-:footer: 3 cuadernos (ruta de 10)
+:footer: 10 cuadernos
 
-Modelos supervisados y su evaluación rigurosa: regresión, verosimilitud, enfoque bayesiano, regularización, validación cruzada y bootstrap; clasificación con logística, k-NN y Bayes, curvas ROC y calibración; árboles, bosques aleatorios y boosting.
+De la regresión a los agentes: evaluación rigurosa, clasificación, árboles y boosting, agrupamiento, redes y grafos, series de tiempo, redes neuronales y visión, recomendación, RAG y ética, con datos de emergencias de Colombia.
 :::
 
 :::{card} 📝 MyST Markdown
@@ -84,9 +84,9 @@ Gestión y análisis de datos espaciales en la nube con GEE y geemap.
 
 :::{card} 🗺️ QGIS
 :link: qgis/qgis.md
-:footer: En preparación
+:footer: 2 capítulos
 
-Sistema de información geográfica de escritorio, libre y abierto.
+Instalación, sistemas de referencia de Colombia y una práctica completa: de una tabla a un mapa publicable, con clics y con PyQGIS.
 :::
 
 ::::

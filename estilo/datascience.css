@@ -76,12 +76,16 @@
   --myst-color-accent-text: #e8eef4;
   --myst-color-info: #5dade2;
   --myst-color-info-text: #8cc6ec;
+  --myst-color-info-bg: #17324a;
   --myst-color-success: #66bb6a;
   --myst-color-success-text: #81c784;
+  --myst-color-success-bg: #1a3a24;
   --myst-color-warning: #f0a830;
   --myst-color-warning-text: #f5bf63;
+  --myst-color-warning-bg: #3d2e12;
   --myst-color-danger: #fb8c55;
   --myst-color-danger-text: #fb8c55;
+  --myst-color-danger-bg: #42231a;
   --myst-color-prose-body: var(--eva-texto);
 }
 

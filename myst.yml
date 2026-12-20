@@ -18,7 +18,7 @@ project:
   # - /myst/images/             - 8 imágenes de ejemplos MyST
   # - /hugging-face/images/     - 2 figuras del ejemplo de conteo de árboles
   # - /python/images/           - Listo para contenido Python
-  # - /qgis/images/             - Listo para contenido QGIS
+  # - /qgis/images/             - 2 figuras de la práctica
   # - /images/                  - Solo para assets globales (logo, favicon, imágenes compartidas)
   #
   # VENTAJAS: Referencias simples (images/file.png), modularidad, portabilidad, escalabilidad
@@ -93,6 +93,13 @@ project:
         - file: aprendizaje/01-supervisado-evaluacion.ipynb
         - file: aprendizaje/02-clasificacion.ipynb
         - file: aprendizaje/03-arboles-ensambles.ipynb
+        - file: aprendizaje/04-no-supervisado.ipynb
+        - file: aprendizaje/05-redes-grafos.ipynb
+        - file: aprendizaje/06-series-tiempo.ipynb
+        - file: aprendizaje/07-redes-neuronales-vision.ipynb
+        - file: aprendizaje/08-recomendacion.ipynb
+        - file: aprendizaje/09-agentes-rag.ipynb
+        - file: aprendizaje/10-etica-ia.ipynb
     - title: MyST Markdown
       children:
         - file: myst/config-myst.md
@@ -116,6 +123,7 @@ project:
     - title: QGIS
       children:
         - file: qgis/qgis.md
+        - file: qgis/02-mapa-incendios.md
 
 site:
   template: book-theme

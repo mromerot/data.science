@@ -449,7 +449,7 @@ nb.md(r"""
 | importancia | por impureza es sesgada; por permutación, en validación, es la que cuenta | `permutation_importance` |
 | *boosting* | árboles pequeños en secuencia que corrigen errores: baja el sesgo | `HistGradientBoostingClassifier` |
 
-En el siguiente cuaderno, **Aprendizaje no supervisado**, desaparece la columna de respuesta: reducción de dimensión (PCA, MDS, t-SNE) y agrupamiento (k-medias, mezclas gaussianas, jerárquico, DBSCAN) para descubrir perfiles de municipios a partir de su historia de emergencias.
+En el siguiente cuaderno, [Aprendizaje no supervisado](04-no-supervisado.ipynb), desaparece la columna de respuesta: reducción de dimensión (PCA, MDS, t-SNE) y agrupamiento (k-medias, mezclas gaussianas, jerárquico, DBSCAN) para descubrir perfiles de municipios a partir de su historia de emergencias.
 
 ## Fuentes
 

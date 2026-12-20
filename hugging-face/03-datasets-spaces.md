@@ -61,7 +61,7 @@ sib["train"][0]
 La misma función lee CSV, JSON, Parquet o texto, locales o desde una URL. Este es el censo de arbolado urbano de Los Rosales (Bogotá) que se usa en el [ejemplo de la página 4](04-ejemplo-arboles.md), con datos abiertos del Jardín Botánico de Bogotá (CC BY 4.0):
 
 ```python
-url = "https://raw.githubusercontent.com/mromerot/web/main/datascience/_colab/censo_arbolado_rosales.csv"
+url = "https://raw.githubusercontent.com/mromerot/mromerot.github.io/main/ciencia-datos/_colab/censo_arbolado_rosales.csv"
 censo = load_dataset("csv", data_files=url)["train"]
 censo
 ```

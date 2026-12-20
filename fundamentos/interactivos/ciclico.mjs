@@ -93,15 +93,15 @@ function render({ model, el }) {
     const [ax, ay] = P(a), [bx, by] = P(b);
     $(".cir").innerHTML = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--borde)" stroke-width="2"/>
       <line x1="${cx - R - 10}" x2="${cx + R + 10}" y1="${cy}" y2="${cy}" stroke="var(--borde)"/><line x1="${cx}" x2="${cx}" y1="${cy - R - 10}" y2="${cy + R + 10}" stroke="var(--borde)"/>
-      <text x="${cx + R + 6}" y="${cy - 4}" font-size="10" fill="var(--tenue)">sen</text><text x="${cx + 4}" y="${cy - R - 2}" font-size="10" fill="var(--tenue)">cos</text>
+      <text x="${cx + R + 17}" y="${cy + 3}" font-size="10" fill="var(--tenue)">sen</text><text x="${cx + 17}" y="${cy - R - 6}" font-size="10" fill="var(--tenue)">cos</text>
       <line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="var(--alerta)" stroke-width="4"/>` +
       MESES.map((n, i) => { const [x, y] = P(i + 1); return `<g class="ci-m ${i + 1 === a ? "a" : i + 1 === b ? "b" : ""}" data-m="${i + 1}"><circle cx="${x}" cy="${y}" r="13"/><text x="${x}" y="${y + 4}">${n}</text></g>`; }).join("");
     const [sa, ca] = pos(a), [sb, cb] = pos(b);
     const d2 = Math.hypot(sa - sb, ca - cb);
     $(".d1").textContent = `|${a} − ${b}| = ${Math.abs(a - b)}  (máximo posible: 11)`;
-    $(".d2").textContent = `${d2.toFixed(2)}  (máximo posible: 2,00)`;
+    $(".d2").textContent = `${d2.toFixed(2).replace(".", ",")}  (máximo posible: 2,00)`;
     $(".ci-tabla").innerHTML = `<tr><th>mes</th><th>número</th><th>mes_sen</th><th>mes_cos</th></tr>` +
-      [a, b].map((m) => `<tr><td>${MESES[m - 1]}</td><td>${m}</td><td>${pos(m)[0].toFixed(3)}</td><td>${pos(m)[1].toFixed(3)}</td></tr>`).join("");
+      [a, b].map((m) => `<tr><td>${MESES[m - 1]}</td><td>${m}</td><td>${pos(m)[0].toFixed(3).replace(".", ",")}</td><td>${pos(m)[1].toFixed(3).replace(".", ",")}</td></tr>`).join("");
     $$(".ci-m").forEach((g) => (g.onclick = () => {
       const m = +g.dataset.m;
       if (siguiente === "a") { a = m; siguiente = "b"; } else { b = m; siguiente = "a"; }

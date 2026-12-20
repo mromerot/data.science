@@ -108,7 +108,7 @@ function render({ model, el }) {
     <div class="lp-pasos"></div>
     <div class="lp-medidor"><span>Celdas utilizables</span><div class="barra"><div></div></div><b class="pct"></b></div>
     <div class="lp-expl"></div>
-    <table class="lp-tabla"></table>
+    <div style="overflow-x:auto"><table class="lp-tabla"></table></div>
     <div class="consola" style="margin-top:10px"></div>`);
 
   let tabla, hechos, dup, alertas;

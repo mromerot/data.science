@@ -19,9 +19,9 @@ Este ejemplo usa dos modelos del Hub para estimar el arbolado de un barrio a par
 :::
 
 :::{tip} Ábralo en Colab
-[![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mromerot/web/blob/main/datascience/_colab/arboles_rosales_hf.ipynb)
+[![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mromerot/mromerot.github.io/blob/main/ciencia-datos/_colab/arboles_rosales_hf.ipynb)
 
-El cuaderno completo, con el mapa y la gráfica, está en [GitHub](https://github.com/mromerot/web/blob/main/datascience/_colab/arboles_rosales_hf.ipynb). Por defecto procesa un subcuadro de ~7 ha y descarga el censo SIGAU recortado a Los Rosales ([CSV](https://github.com/mromerot/web/blob/main/datascience/_colab/censo_arbolado_rosales.csv), datos abiertos del Jardín Botánico de Bogotá, CC BY 4.0).
+El cuaderno completo, con el mapa y la gráfica, está en [GitHub](https://github.com/mromerot/mromerot.github.io/blob/main/ciencia-datos/_colab/arboles_rosales_hf.ipynb). Por defecto procesa un subcuadro de ~7 ha y descarga el censo SIGAU recortado a Los Rosales ([CSV](https://github.com/mromerot/mromerot.github.io/blob/main/ciencia-datos/_colab/censo_arbolado_rosales.csv), datos abiertos del Jardín Botánico de Bogotá, CC BY 4.0).
 :::
 
 ## 1. Entorno
@@ -140,7 +140,7 @@ El cuaderno descarga el censo recortado al polígono de SIDRo y lo compara dentr
 ```python
 import pandas as pd
 
-censo = pd.read_csv("https://raw.githubusercontent.com/mromerot/web/main/datascience/_colab/censo_arbolado_rosales.csv")
+censo = pd.read_csv("https://raw.githubusercontent.com/mromerot/mromerot.github.io/main/ciencia-datos/_colab/censo_arbolado_rosales.csv")
 # ... se recorta a la extensión de la imagen y se cuenta (ver el cuaderno)
 ```
 

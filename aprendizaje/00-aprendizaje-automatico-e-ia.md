@@ -4,7 +4,7 @@ short_title: Presentación y ruta
 subtitle: De la regresión a los agentes, con datos de emergencias de Colombia
 authors:
   - name: Mauricio Romero T.
-date: 2026-12-15
+date: 2026-12-19
 ---
 
 :::{important} Para quién es esta sección
@@ -19,17 +19,17 @@ La ruta cubre los temas de los programas de referencia en ciencia de datos aplic
 
 ## Ruta de cuadernos
 
-| # | Cuaderno | Pregunta que responde | Estado |
-| --- | --- | --- | --- |
-| 01 | [Aprendizaje supervisado y evaluación](01-supervisado-evaluacion.ipynb) | ¿Cómo sé si un modelo predice bien datos que nunca vio? | Disponible |
-| 02 | [Clasificación](02-clasificacion.ipynb) | ¿Cómo predigo una categoría y qué métricas no engañan? | Disponible |
-| 03 | [Árboles y ensambles](03-arboles-ensambles.ipynb) | ¿Cómo combinan muchos árboles para predecir mejor? | Disponible |
-| 04 | Aprendizaje no supervisado | ¿Qué grupos y estructuras hay en datos sin etiquetas? | En preparación |
-| 05 | Redes y grafos | ¿Qué nodos son centrales y qué comunidades forman? | En preparación |
-| 06 | Series de tiempo | ¿Cómo pronostico con modelos AR, ARMA y ARIMA? | En preparación |
-| 07 | Redes neuronales y visión | ¿Cómo aprende una red y cómo se reutiliza un modelo preentrenado? | En preparación |
-| 08 | Sistemas de recomendación | ¿Cómo sugerir lo relevante con datos dispersos? | En preparación |
-| 09 | Agentes y RAG | ¿Cómo construyo y evalúo un agente que consulta documentos? | En preparación |
-| 10 | Ética e IA responsable | ¿Cómo detecto sesgos y protejo la privacidad? | En preparación |
+| # | Cuaderno | Pregunta que responde |
+| --- | --- | --- |
+| 01 | [Aprendizaje supervisado y evaluación](01-supervisado-evaluacion.ipynb) | ¿Cómo sé si un modelo predice bien datos que nunca vio? |
+| 02 | [Clasificación](02-clasificacion.ipynb) | ¿Cómo predigo una categoría y qué métricas no engañan? |
+| 03 | [Árboles y ensambles](03-arboles-ensambles.ipynb) | ¿Cómo combinan muchos árboles para predecir mejor? |
+| 04 | [Aprendizaje no supervisado](04-no-supervisado.ipynb) | ¿Qué grupos y estructuras hay en datos sin etiquetas? |
+| 05 | [Redes y grafos](05-redes-grafos.ipynb) | ¿Qué nodos son centrales y qué comunidades forman? |
+| 06 | [Series de tiempo](06-series-tiempo.ipynb) | ¿Cómo pronostico con modelos AR, ARMA y ARIMA? |
+| 07 | [Redes neuronales y visión](07-redes-neuronales-vision.ipynb) | ¿Cómo aprende una red y cómo se reutiliza un modelo preentrenado? |
+| 08 | [Sistemas de recomendación](08-recomendacion.ipynb) | ¿Cómo sugerir lo relevante con datos dispersos? |
+| 09 | [Agentes y RAG](09-agentes-rag.ipynb) | ¿Cómo construyo y evalúo un agente que consulta documentos? |
+| 10 | [Ética e IA responsable](10-etica-ia.ipynb) | ¿Cómo detecto sesgos y protejo la privacidad? |
 
 Cada cuaderno abre con sus objetivos, mezcla explicación, código y ejercicios con solución plegada, y cierra con un resumen y sus fuentes.
