@@ -1,4 +1,4 @@
-from comun import Cuaderno, guardar, CARGAR_UNGRD
+from comun import Cuaderno, guardar, interactivo, CARGAR_UNGRD
 
 nb = Cuaderno("aprendizaje/09-agentes-rag.ipynb", "Agentes y RAG")
 
@@ -15,7 +15,11 @@ Al terminar este cuaderno podrá:
 :::
 
 Un modelo de lenguaje grande (LLM) aprendió a continuar textos. Responde con fluidez, pero no sabe qué dice **su** plan municipal, puede inventar un artículo de ley con toda naturalidad y su conocimiento termina en una fecha. Este cuaderno trata de lo que se construye **alrededor** del modelo para que sea útil y verificable.
+""")
 
+interactivo(nb, "rag")
+
+nb.md(r"""
 **El caso.** Un asistente que responde preguntas sobre la **Ley 1523 de 2012**, la política nacional de gestión del riesgo de desastres de Colombia, citando el artículo exacto, y que además consulta los reportes de la UNGRD.
 
 :::{note} Funciona sin clave ni pago

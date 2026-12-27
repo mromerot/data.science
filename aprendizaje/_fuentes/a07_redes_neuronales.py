@@ -1,4 +1,4 @@
-from comun import Cuaderno, guardar
+from comun import Cuaderno, guardar, interactivo
 
 nb = Cuaderno("aprendizaje/07-redes-neuronales-vision.ipynb", "Redes neuronales y visión")
 
@@ -59,7 +59,11 @@ Nuestra red tiene una capa oculta de 16 neuronas ReLU y una salida sigmoide. Ent
 $$L = -\frac{1}{n}\sum_i \left[ y_i \log \hat p_i + (1 - y_i) \log(1 - \hat p_i) \right].$$
 
 No hay fórmula cerrada. Se usa el **descenso de gradiente**: calcular hacia dónde crece el error y dar un paso pequeño en sentido contrario, $w \leftarrow w - \eta\, \nabla_w L$, donde $\eta$ es la **tasa de aprendizaje**.
+""")
 
+interactivo(nb, "descenso")
+
+nb.md(r"""
 El gradiente se obtiene con la **retropropagación**, que es la regla de la cadena aplicada desde la salida hacia la entrada. Para la sigmoide con entropía cruzada, el primer paso queda muy simple: $\partial L / \partial z = \hat p - y$.
 """)
 
@@ -209,7 +213,13 @@ Conectar cada píxel con cada neurona es un desperdicio: un río es un río est�
 
 $$(I * K)_{ij} = \sum_{u, v} I_{i+u,\, j+v}\, K_{u, v}.$$
 
-El mismo filtro se usa en todas partes (**pesos compartidos**), así que detecta su patrón en cualquier lugar y necesita muy pocos parámetros. Estos dos filtros están escritos a mano. Una CNN **aprende** los suyos:
+El mismo filtro se usa en todas partes (**pesos compartidos**), así que detecta su patrón en cualquier lugar y necesita muy pocos parámetros.
+""")
+
+interactivo(nb, "convolucion")
+
+nb.md(r"""
+Estos dos filtros están escritos a mano. Una CNN **aprende** los suyos:
 """)
 
 nb.code(r"""

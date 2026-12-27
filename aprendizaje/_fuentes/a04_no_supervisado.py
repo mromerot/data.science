@@ -1,4 +1,4 @@
-from comun import Cuaderno, guardar, CARGAR_UNGRD
+from comun import Cuaderno, guardar, interactivo, CARGAR_UNGRD
 
 nb = Cuaderno("aprendizaje/04-no-supervisado.ipynb", "Aprendizaje no supervisado")
 
@@ -183,7 +183,13 @@ Use t-SNE para explorar y para mostrar, nunca para concluir cuántos grupos hay.
 
 $$\min_{C_1,\dots,C_k} \sum_{j=1}^{k} \sum_{i \in C_j} \lVert z_i - \mu_j \rVert^2.$$
 
-El algoritmo alterna dos pasos: asignar cada punto al centro más cercano y mover cada centro al promedio de sus puntos. Cada paso baja la inercia, así que siempre termina, aunque puede quedar en un óptimo local. Cabe en pocas líneas:
+El algoritmo alterna dos pasos: asignar cada punto al centro más cercano y mover cada centro al promedio de sus puntos. Cada paso baja la inercia, así que siempre termina, aunque puede quedar en un óptimo local.
+""")
+
+interactivo(nb, "kmedias")
+
+nb.md(r"""
+El algoritmo en pocas líneas:
 """)
 
 nb.code(r"""
