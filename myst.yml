@@ -69,6 +69,7 @@ project:
         - file: python/05-pandas-transformar-combinar.ipynb
         - file: python/06-visualizacion.ipynb
         - file: python/07-estadistica-modelos.ipynb
+        - file: python/07-1-inferencia.ipynb
         - file: python/08-geopandas.ipynb
         - file: python/09-raster.ipynb
         - file: python/10-xarray-netcdf.ipynb

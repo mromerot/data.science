@@ -392,7 +392,7 @@ nb.md(r"""
 | Geometría | `buffer`, `clip`, `overlay`, `distance`, `representative_point` |
 | Mapas | `plot(column=..., scheme=...)`, `explore()` |
 
-**Anterior:** [07 Estadística y modelos](07-estadistica-modelos.ipynb) · **Siguiente:** [09 Ráster con rioxarray](09-raster.ipynb).
+**Anterior:** [07.1 Límite central e intervalos de confianza](07-1-inferencia.ipynb) · **Siguiente:** [09 Ráster con rioxarray](09-raster.ipynb).
 
 ## Para profundizar
 

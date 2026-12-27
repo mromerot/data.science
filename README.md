@@ -42,7 +42,7 @@ Contenedores reproducibles: qué es Docker, comparación con máquinas virtuales
 
 :::{card} 🐍 Python
 :link: python/00-python.md
-:footer: Cursos recomendados y 14 cuadernos
+:footer: Cursos recomendados y 15 cuadernos
 
 De los fundamentos a pandas y estadística, y de ahí a datos geoespaciales, xarray, Dask y extremos climáticos, hasta cerrar con un proyecto reproducible.
 :::

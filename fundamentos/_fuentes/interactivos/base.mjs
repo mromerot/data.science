@@ -13,6 +13,8 @@ export const CSS_BASE = `
   border-radius:7px;padding:5px 11px;cursor:pointer}
 .ed button:hover:not(:disabled){border-color:var(--rio);color:var(--rio)}
 .ed button.prim{background:var(--rio);border-color:var(--rio);color:#fff}
+.ed button.prim:hover:not(:disabled){color:#fff;filter:brightness(1.1)}
+.ed.oscuro button.prim,.ed.oscuro button.prim:hover:not(:disabled){color:#0b1520}
 .ed button:disabled{opacity:.45;cursor:default}
 .ed select,.ed input[type=range]{font:13px system-ui,sans-serif;accent-color:var(--rio)}
 .ed select{color:var(--texto);background:var(--suave);border:1px solid var(--borde);border-radius:7px;padding:4px 6px}
