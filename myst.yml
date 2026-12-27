@@ -102,6 +102,8 @@ project:
         - file: aprendizaje/08-recomendacion.ipynb
         - file: aprendizaje/09-agentes-rag.ipynb
         - file: aprendizaje/10-etica-ia.ipynb
+        - file: aprendizaje/11-claude-api.ipynb
+        - file: aprendizaje/12-modelo-produccion.ipynb
     - title: MyST Markdown
       children:
         - file: myst/config-myst.md

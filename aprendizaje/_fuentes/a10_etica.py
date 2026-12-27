@@ -373,7 +373,9 @@ nb.md(r"""
 | privacidad | sin nombres no es anónimo | k-anonimato, ruido de Laplace |
 | ficha del modelo | límites por escrito y alguien responsable | seis preguntas |
 
-Con este cuaderno termina la sección **Aprendizaje automático e IA**. Si algo queda de los diez, que sea el hábito: una línea base, una prueba honesta en el futuro, el error con su incertidumbre, y la pregunta de a quién afecta.
+Si algo queda de los diez cuadernos, que sea el hábito: una línea base, una prueba honesta en el futuro, el error con su incertidumbre, y la pregunta de a quién afecta.
+
+Los dos que siguen llevan esto a la práctica. **Siguiente:** [11 Claude y la API de Anthropic](11-claude-api.ipynb).
 
 ## Fuentes
 

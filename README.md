@@ -56,9 +56,9 @@ Línea de comandos, estructuras de datos, POO y SQL; recopilación, limpieza, ET
 
 :::{card} 🤖 Aprendizaje automático e IA
 :link: aprendizaje/00-aprendizaje-automatico-e-ia.md
-:footer: 10 cuadernos
+:footer: 12 cuadernos
 
-De la regresión a los agentes: evaluación rigurosa, clasificación, árboles y boosting, agrupamiento, redes y grafos, series de tiempo, redes neuronales y visión, recomendación, RAG y ética, con datos de emergencias de Colombia.
+De la regresión a los agentes: evaluación rigurosa, clasificación, árboles y boosting, agrupamiento, redes y grafos, series de tiempo, redes neuronales y visión, recomendación, RAG y ética, y de ahí a la API de Claude y a poner un modelo en producción, con datos de emergencias de Colombia.
 :::
 
 :::{card} 📝 MyST Markdown

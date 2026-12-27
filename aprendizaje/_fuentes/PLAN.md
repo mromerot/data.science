@@ -1,6 +1,6 @@
 # Plan de la sección «Aprendizaje automático e IA»
 
-Última actualización: 2026-12-19. Origen: comparación del libro con el temario del MIT *Applied AI and Data
+Última actualización: 2026-12-27. Origen: comparación del libro con el temario del MIT *Applied AI and Data
 Science Program* (15 semanas). Esta carpeta (`_fuentes/`) está
 excluida de la compilación de MyST, así que este archivo no se publica.
 
@@ -18,10 +18,10 @@ excluida de la compilación de MyST, así que este archivo no se publica.
 | 08 | Sistemas de recomendación | sem. 8 | Terminado 2026-12-19 |
 | 09 | Agentes y RAG | sem. 11–12 | Terminado 2026-12-19 |
 | 10 | Ética e IA responsable | módulo autónomo | Terminado 2026-12-19 |
+| 11 | Claude y la API de Anthropic | módulo autónomo | Terminado 2026-12-27 (llamadas apagadas) |
+| 12 | Llevar un modelo a producción | — | Terminado 2026-12-27 |
 
-Otros vacíos del temario que no entran en esta ruta: el teorema del límite central y los intervalos de confianza
-explicados formalmente (podrían ir en Python 07), y un capítulo sobre Claude y la API de Anthropic (módulo
-autónomo y *masterclass* del MIT).
+El teorema del límite central y los intervalos de confianza están en Python 07.1 (2026-12-27).
 
 ## Plan original de los cuadernos 04 a 10
 

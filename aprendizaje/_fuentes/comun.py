@@ -16,3 +16,15 @@ CARGAR_UNGRD = _fund.CARGAR_UNGRD
 
 def guardar(nb) -> None:
     nb.guardar(RAIZ)
+
+
+def interactivo(nb, nombre: str) -> None:
+    """Ilustración de aprendizaje/interactivos: {anywidget} en la web y una celda para Colab (oculta en la web)."""
+    nb.md(f":::{{anywidget}} interactivos/{nombre}.mjs\n:::")
+    nb._celda("code", f'''# En Colab: ejecute para ver la ilustración
+from IPython.display import HTML, display
+_url = "https://cdn.jsdelivr.net/gh/mromerot/data.science@main/aprendizaje/interactivos/{nombre}.mjs"
+display(HTML(f"""<div id="w-{nombre}"></div><script type="module">
+import w from "{{_url}}";
+w.render({{{{model: {{{{get: k => undefined, set() {{{{}}}}, on() {{{{}}}}, save_changes() {{{{}}}}}}}}, el: document.getElementById("w-{nombre}")}}}});
+</script>"""))''', tags=["remove-cell"])
