@@ -1,8 +1,62 @@
-# To execute the code in our notebook
-altair
-matplotlib
+# Paquetes que usan los cuadernos del libro. Para un entorno completo:
+#   python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+# Compilar el libro (myst build) no necesita nada de esto: los cuadernos ya guardan sus salidas.
+# En Google Colab casi todo viene instalado; cada cuaderno instala lo que falte.
+
+# Datos y cálculo
 numpy
+pandas
+pyarrow
+scipy
+sympy
+duckdb
+requests
+beautifulsoup4
+
+# Gráficos
+matplotlib
+seaborn
+plotly
+altair
 vega_datasets
 
-# To interactively browser Jupyter content with MyST
+# Estadística y aprendizaje automático
+statsmodels
+scikit-learn
+joblib
+networkx
+
+# Geoespacial y clima
+geopandas
+shapely
+mapclassify
+folium
+rasterio
+rioxarray
+xarray
+netCDF4
+dask[complete]
+zarr>=3
+gcsfs
+xclim
+earthengine-api
+geemap
+
+# Aprendizaje profundo y modelos de lenguaje (pesados: omítalos si no usa Aprendizaje 07, 09 y 11)
+torch
+torchvision
+sentence-transformers
+anthropic
+
+# Servir modelos (Aprendizaje 12)
+fastapi
+uvicorn
+httpx
+streamlit
+
+# Pruebas y cuadernos
+pytest
+jupyterlab
 jupyterlab_myst
+ipywidgets
+nbconvert

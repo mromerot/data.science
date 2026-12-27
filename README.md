@@ -2,9 +2,9 @@
 
 Este proyecto es un libro reproducible que compila recursos y tutoriales relacionados con la ciencia de datos.
 
-Está hecho con [MyST Markdown](https://mystmd.org/) empleando herramientas basadas en Python, R, Markdown, Google Colab, Jupyter Notebook, VS Code, Antigravity, Docker, Hugging Face, GitHub, bases de datos, MyST, Quarto y QGIS.
+Está hecho con [MyST Markdown](https://mystmd.org/) empleando herramientas basadas en Python, Markdown, Google Colab, Jupyter Notebook, VS Code, Antigravity, Docker, Hugging Face, GitHub, bases de datos, MyST, Quarto y QGIS.
 
-Tiene el propósito de documentar y compartir recursos, ejercicios y pruebas con estas herramientas aplicadas a analizar y visualizar datos, potenciadas con el uso de asistentes de IA.
+Tiene el propósito de documentar y compartir recursos, ejercicios y pruebas con estas herramientas aplicadas a analizar y visualizar datos, potenciadas con el uso de asistentes de IA. Para aprender R, vea el [Curso de R](https://mromerot.github.io/curso-de-r/), que se publica aparte.
 
 Si tienes alguna duda, sugerencia o quieres contribuir, no dudes en contactarme o abrir un issue en el repositorio.
 

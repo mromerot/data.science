@@ -4,7 +4,7 @@ project:
   id: 25dff7c5-7adc-40df-8ee9-9bbcb09ca0d3
   title: Herramientas de ciencia de datos
   # description:
-  keywords: [data science, Python, R, Myst, Jupyter, notebooks, Google Colab, VS Code, Docker, Hugging Face, Qgis]
+  keywords: [data science, Python, Myst, Jupyter, notebooks, Google Colab, VS Code, Docker, Hugging Face, Qgis]
   authors:
     - name: Mauricio Romero T.
   github: https://github.com/mromerot/data.science.git
