@@ -1,5 +1,5 @@
 ---
-title: Configurar Myst
+title: Configurar MyST
 date: 2025-01-11
 authors:
   - name: Mauricio Romero T.
@@ -8,41 +8,104 @@ exports:
   - format: pdf
 ---
 
-Existe una sólida documentación de la instalación y funcionamiento de Myst en su sitio oficial (<https://mystmd.org/>). Para nosotros hispanohablantes facilita emplear la opción de traducción del navegador.
+:::{important} Objetivos
+Al terminar esta página podrá instalar MyST, crear un proyecto, entender su archivo `myst.yml`, verlo en el navegador y publicarlo en GitHub Pages.
+:::
 
-## Instalación de Myst
--   Revise el tutorial por extenso aquí: [*Link*](https://mystmd.org/guide/quickstart)
--   Instale Python, MyST Markdown CLI, y VS-Code
--   Revise en consola si Myst se instaló correctamente: myst -v
--   Descargue el contenido de ejemplo y navegue hasta la carpeta
-    -   `git clone https://github.com/jupyter-book/`
-    -   `mystmd-quickstart.git` -`cd mystmd-quickstart`
--   aparecera este mensaje ” 💾 Writing new project and site config file: myst.yml — ? Would you like to run myst start now? (Y/n)”
--   Luego podrá abrir el nuevo proyecto en su navegador con `start myst`.
+La documentación oficial está en <https://mystmd.org> y es muy completa, en inglés. La traducción del navegador ayuda bastante.
 
-## Configuración de Myst
-Myst se configura principalmente a través de un archivo llamado `myst.yml` ubicado en la raíz del proyecto. Este archivo define la estructura del contenido, las opciones de compilación y otros parámetros importantes para el funcionamiento de Myst.
+## Instalar MyST
 
-## Estructura del archivo myst.yml
-El archivo `myst.yml` se organiza en varias secciones clave que permiten personalizar el comportamiento de Myst. A continuación, se describen las secciones más importantes:
+MyST es un programa de línea de comandos. Se instala con `pip` o con `npm`, y basta con uno de los dos:
 
-### **TOC (Table of Contents)**
-Define la estructura del contenido del proyecto, especificando los archivos y su orden de aparición. `yaml     toc:       - file: introduccion.md       - file: capitulo1.md       - file: capitulo2.md` \### **Build Options** Configure las opciones de compilación, como el formato de salida (PDF, HTML, etc.) y las opciones específicas para cada formato. `yaml     build:       pdf:         latex_engine: xelatex       html:         theme: myst-theme` \### **Extensions** Habilita o deshabilita extensiones específicas de Myst para agregar funcionalidades adicionales. `yaml     extensions:       - myst_math       - myst_tables` \### **Metadata** Define metadatos globales para el proyecto, como el título, autor y fecha. \`\`\`yaml metadata: title: "Mi Proyecto Myst"
+```bash
+pip install mystmd          # si trabaja con Python
+npm install -g mystmd       # si trabaja con Node.js
+myst -v                     # comprueba la instalación
+```
 
-### Visualización de Myst en navegador
--   Abra el proyecto en su navegador con `start myst`.
--   Redenrice el proyecto con `build myst`.
+El [tutorial de instalación](https://mystmd.org/guide/quickstart) lo explica paso a paso. Para escribir recomiendo VS Code o JupyterLab.
 
-### Publicar proyecto en GitHub Pages
--   Siga el tutorial oficial aquí: link
--   Configure GitHub Actions para despliegue automático.
+## Probar con un ejemplo
 
-### Instale jupyterlab-myst?
-jupyterlab-myst es una extensión para JupyterLab que te permite renderizar y trabajar con MyST Markdown directamente dentro del entorno de JupyterLab, similar a como funciona en tu sitio web MyST pero mientras editas los notebooks. Permite:
-* Renderizar MyST Markdown directamente en JupyterLab
-* Usar expresiones {eval} para evaluar código inline
-* Integrar widgets interactivos (ipywidgets)
-* Editar listas de tareas en markdown
-* Visualizar referencias cruzadas, figuras numeradas, etc.
+```bash
+git clone https://github.com/jupyter-book/mystmd-quickstart.git
+cd mystmd-quickstart
+myst
+```
 
-![Demo de jupyterlab-myst](https://github.com/jupyter-book/jupyterlab-myst/blob/main/images/walkthrough.gif)
+La primera vez, `myst` crea el archivo `myst.yml` y pregunta si quiere iniciar el servidor: *Would you like to run myst start now? (Y/n)*. Responda `Y` y abra en el navegador la dirección que aparece, normalmente <http://localhost:3000>.
+
+## El archivo `myst.yml`
+
+Está en la raíz del proyecto y tiene dos partes: `project`, con lo que **es** el libro, y `site`, con cómo **se ve** la página web.
+
+```yaml
+version: 1
+project:
+  title: Mi libro
+  authors:
+    - name: Su nombre
+  license: CC-BY-4.0
+  toc:                          # tabla de contenido: qué archivos y en qué orden
+    - file: README.md
+    - title: Primera parte
+      children:
+        - file: introduccion.md
+        - file: analisis.ipynb
+site:
+  template: book-theme          # o article-theme
+  options:
+    logo: images/logo.svg
+```
+
+| Sección | Para qué sirve | Documentación |
+| --- | --- | --- |
+| `project.toc` | Orden y jerarquía de las páginas. Un archivo que no esté aquí no aparece en el menú | [Tabla de contenido](https://mystmd.org/guide/table-of-contents) |
+| `project.title`, `authors`, `license` | Metadatos que heredan todas las páginas | [Frontmatter](https://mystmd.org/guide/frontmatter) |
+| `project.exclude` | Archivos que no se deben procesar | [Configuración](https://mystmd.org/guide/configuration) |
+| `site.template`, `site.options` | Plantilla, logo e íconos | [Plantillas web](https://mystmd.org/guide/website-templates) |
+
+El [`myst.yml` de este libro](https://github.com/mromerot/data.science/blob/main/myst.yml) es un ejemplo completo y comentado.
+
+:::{tip} Errores que cuestan tiempo
+En YAML la sangría se hace con **espacios**, nunca con tabulaciones. Si un título lleva dos puntos, póngalo entre comillas: `title: "Práctica: un mapa"`.
+:::
+
+## Ver y construir
+
+| Quiero… | Comando |
+| --- | --- |
+| Ver el libro mientras escribo (se actualiza solo) | `myst start` |
+| Generar la página web en `_build/html` | `myst build --html` |
+| Generar los documentos descritos en `exports` (PDF, Word) | `myst build --all` |
+| Borrar lo generado, si algo quedó viejo | `myst clean` |
+
+Lea siempre los avisos de la terminal: ahí aparecen los enlaces rotos y las referencias que no existen.
+
+## Publicar en GitHub Pages
+
+```bash
+myst init --gh-pages
+```
+
+El comando crea el archivo de **GitHub Actions** que construye y publica el libro cada vez que usted sube cambios. Luego, en GitHub, entre a *Settings → Pages* y elija *GitHub Actions* como fuente. La [guía oficial](https://mystmd.org/guide/deployment-github-pages) muestra cada pantalla.
+
+## ¿Instalar `jupyterlab-myst`?
+
+Es una extensión que muestra MyST **dentro** de JupyterLab, parecido a como se verá en la web. Permite:
+
+- ver avisos, figuras numeradas y referencias cruzadas en las celdas de texto;
+- usar `{eval}` para mostrar el valor de una variable en una frase;
+- incluir controles interactivos (`ipywidgets`);
+- marcar listas de tareas sin editar el texto.
+
+```bash
+pip install jupyterlab_myst
+```
+
+Vale la pena si escribe en JupyterLab. Colab y VS Code no la usan.
+
+![Demostración de jupyterlab-myst](https://raw.githubusercontent.com/jupyter-book/jupyterlab-myst/main/images/walkthrough.gif)
+
+**Siguiente:** [Editar archivos Markdown](editar-markdown.md)

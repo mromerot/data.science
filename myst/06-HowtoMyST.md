@@ -1,77 +1,107 @@
-# How to MyST, without being mystified 🧙
+---
+title: Cómo usar MyST sin enredarse 🧙
+short_title: Cómo usar MyST
+subtitle: De documentos Markdown y cuadernos a datos estructurados
+license: CC-BY-4.0
+authors:
+  - name: Rowan Cockett
+    orcid: 0000-0002-7859-8394
+    affiliations:
+      - Executable Books
+      - Curvenote
+date: 2023-01-23
+---
 
-A tutorial to evolve markdown documents and notebooks into structured data
+:::{note} Autoría y fecha
+Traducción al español de [*How to MyST, without being mystified*](https://github.com/jupyter-book/mystmd-quickstart), de Rowan Cockett, con licencia [CC-BY](https://creativecommons.org/licenses/by/4.0/deed.es). El artículo es de **2023** y habla en presente de ese momento: lo que llama `mystjs` hoy se llama [`mystmd`](https://mystmd.org), y el equipo Executable Books trabaja ahora en la organización [Jupyter Book](https://jupyterbook.org). Se actualizaron los enlaces que ya no funcionaban.
+:::
 
-**Authors:** Rowan Cockett<sup>1,2</sup>\
-**Affiliations:** <sup>1</sup>Executable Books, <sup>2</sup> Curvenote\
-**License:** CC-BY
+**Resumen.** Presentamos un conjunto de herramientas abiertas, impulsadas por la comunidad, para MyST Markdown ([mystmd.org](https://mystmd.org)). Están pensadas para la comunicación científica e incluyen un sistema de escritura para blogs, libros en línea, artículos, informes y revistas.
 
-**Abstract**
+## Contexto
 
-We introduce, a set of open-source, community-driven tools for MyST Markdown ([myst.tools](https://myst.tools)) designed for scientific communication, including a powerful authoring framework that supports blogs, online books, scientific papers, reports and journals articles.
+La comunicación científica actual está diseñada alrededor del papel y del contenido de pago. En la última década, el movimiento de ciencia abierta aceleró el uso de repositorios de prepublicaciones y de datos, que mejoran mucho el acceso. Sin embargo, esos sistemas no están hechos para comunicar los resultados científicos de hoy, que abarcan **mucho más** que un artículo en papel.
 
-## Background
+> Creemos que la forma de compartir y comunicar el conocimiento científico debe ir más allá de la publicación impresa y de todas las limitaciones del papel.
 
-Scientific communication today is designed around print documents and pay-walled access to content. Over the last decade, the open-science movement has accelerated the use of pre-print services and data archives that are vastly improving the accessibility of scientific content. However, these systems are not designed for communicating modern scientific outputs, which encompasses **so much more** than a paper-centric model of the scholarly literature.
+Las herramientas de comunicación y colaboración que construimos en el Proyecto Jupyter siguen las recomendaciones de FORCE11 (Bourne *et al.*, 2012). En concreto:
 
-> We believe how we share and communicate scientific knowledge should evolve past the status quo of print-based publishing and all the limitations of paper.
+1.  repensar la unidad y la forma de la publicación académica;
+2.  desarrollar herramientas y tecnologías que apoyen mejor el ciclo de vida académico; y
+3.  incluir los datos, el software y los flujos de trabajo como objetos de investigación de primera clase.
 
-The communication and collaboration tools that we are building in the Project Jupyter are built to follow the FORCE11 recommendations (Bourne *et al.*, 2012). Specifically:
+Al llevar herramientas profesionales al ciclo de la investigación, podemos mejorar la recolección y la conservación de los metadatos académicos (citas, referencias cruzadas, anotaciones). También abrimos nuevas maneras de comunicar ciencia, con figuras y ecuaciones interactivas y cómputo dentro del documento.
 
-1.  rethink the unit and form of scholarly publication;
-2.  develop tools and technologies to better support the scholarly lifecycle; and
-3.  add data, software, and workflows as first-class research objects.
+El trabajo se centra en un lenguaje de marcado nuevo, MyST (*Markedly Structured Text*), que se integra con la comunidad de Jupyter y ofrece otro camino para crear y publicar libros de texto, blogs y clases. El equipo recibe apoyo de la [Fundación Sloan](https://sloan.org) ([subvención 9231](https://sloan.org/grant-detail/9231)).
 
-By bringing professional, high-quality tools for science communication into the research lifecycle, we believe we can improve the collection and preservation of scholarly metadata (citations, cross-references, annotations, etc.) as well as open up new ways to communicate science with interactive figures & equations, computation, and reactivity.
+MyST permite generar contenido enriquecido y es un formato potente para la comunicación científica y técnica. Jupyter Book usa MyST y está muy extendido en tutoriales y materiales educativos basados en cuadernos de Jupyter.
 
-The tools that are being built by the Project Jupyter are focused on introducing a new Markup language, MyST (Markedly Structured Text), that works seamlessly with the Jupyter community to enhance and promote a new path to document creation and publishing for next-generation scientific textbooks, blogs, and lectures. Our team is currently supported by the [Sloan Foundation](https://sloan.org), ([Grant #9231](https://sloan.org/grant-detail/9231)).
+> Los componentes de Jupyter Book se descargan 30 000 veces al día, con 750 000 descargas en el último mes. *(Cifras de 2023.)*
 
-MyST enables rich content generation and is a powerful format for scientific and technical communication. JupyterBook uses MyST and has broad adoption in publishing tutorials and educational content focused around Jupyter Notebooks.
+Las herramientas que usa hoy [Jupyter Book](https://jupyterbook.org/) se basan en [Sphinx](https://www.sphinx-doc.org/), un sistema abierto de documentación usado en muchos proyectos de software, sobre todo de Python. `mystjs` es una herramienta parecida a Sphinx, pero diseñada para la comunicación científica. Además de sitios web, ayuda a crear PDF científicos, documentos de Microsoft Word y JATS XML, el formato de las revistas científicas.
 
-> The components behind Jupyter Book are downloaded 30,000 times a day, with 750K downloads last month.
+`mystjs` usa tecnologías web modernas en lugar del sistema de Sphinx. Traen de fábrica la carga anticipada de páginas, archivos más livianos, optimización de imágenes y actualización parcial de la página. Muchas de esas mejoras de funciones, rendimiento y accesibilidad son difíciles, si no imposibles, de lograr dentro de Sphinx.
 
-The current toolchain used by [JupyterBook](https://jupyterbook.org/) is based on [Sphinx](https://www.sphinx-doc.org/), which is an open-source documentation system used in many software projects, especially in the Python ecosystem. `mystjs` is a similar tool to [Sphinx](https://www.sphinx-doc.org/), however, designed specifically for scientific communication. In addition to building websites, `mystjs` can also help you create scientific PDFs, Microsoft Word documents, and JATS XML (used in scientific publishing).
+En 2022, el equipo Executable Books empezó a documentar la especificación del lenguaje, llamada [myst-spec](https://github.com/jupyter-book/myst-spec). Ese trabajo permitió que otras herramientas del mundo científico se construyeran sobre MyST, como [editores de textos científicos](https://curvenote.com/for/writing) y [sistemas de documentación](https://blog.readthedocs.com/jupyter-book-read-the-docs/).
 
-`mystjs` uses existing, modern web-frameworks in place of the [Sphinx](https://www.sphinx-doc.org/) build system. These tools come out-of-the-box with prefetching for faster navigation, smaller network payloads through modern web-bundlers, image optimization, partial-page refresh through single-page application. Many of these features, performance and accessibility improvements are difficult, if not impossible, to create inside of the [Sphinx](https://www.sphinx-doc.org/) build system.
+El ecosistema de `mystjs` nació de la colaboración entre [Curvenote](https://curvenote.com), [2i2c](https://2i2c.org/) y el equipo [Executable Books](https://executablebooks.org/). La primera versión la publicó Curvenote como [Curvenote CLI](https://curvenote.com/docs/cli), con licencia MIT, y pasó a Executable Books en octubre de 2022. La meta es ofrecer la misma riqueza que Sphinx da a la documentación de software, con énfasis en tecnologías web (JavaScript), interactividad, accesibilidad, referencias científicas (DOI y otros identificadores persistentes), PDF profesionales y documentos JATS XML para el archivo científico.
 
-In 2022, the Executable Books team started work to document the specification behind the markup language, called [myst-spec](https://github.com/jupyter-book/myst-spec), this work has enabled other tools and implementations in the scientific ecosystem to build on MyST (e.g. [scientific authoring tools](https://curvenote.com/for/writing), and [documentation systems](https://blog.readthedocs.com/jupyter-book-read-the-docs/)).
+## El proyecto MyST
 
-The `mystjs` ecosystem was developed as a collaboration between [Curvenote](https://curvenote.com), [2i2c](https://2i2c.org/) and the [ExecutableBooks](https://executablebooks.org/) team. The initial version of `mystjs` was originally release by [Curvenote](https://curvenote.com) as the [Curvenote CLI](https://curvenote.com/docs/cli) under the MIT license, and transferred to the [ExecutableBooks](https://executablebooks.org/) team in October 2022. The goal of the project is to enable the same rich content and authoring experiences that [Sphinx](https://www.sphinx-doc.org/) allows for software documentation, with a focus on web-first technologies (Javascript), interactivity, accessibility, scientific references (e.g. DOIs and other persistent IDs), professional PDF outputs, and JATS XML documents for scientific archiving.
+En este artículo presentamos `mystjs`, que ejecuta la sintaxis de MyST Markdown directamente en el navegador. Eso permite usar sus componentes en editores web, [dentro de Jupyter](https://github.com/jupyter-book/jupyterlab-myst) y en JupyterLite. Las bibliotecas funcionan con los documentos y proyectos de MyST que ya existen, y exportan a [LaTeX y PDF](https://mystmd.org/guide/creating-pdf-documents), a [Microsoft Word](https://mystmd.org/guide/creating-word-documents) y a [JATS](https://mystmd.org/guide/creating-jats-xml), además de varias plantillas de sitios web que usan un [visualizador moderno](https://mystmd.org/guide/accessibility-and-performance) basado en React. Hay más de 400 revistas científicas cubiertas por [plantillas](https://github.com/myst-templates), y se pueden [agregar otras](https://mystmd.org/jtex/create-a-latex-template) con un sistema basado en Jinja llamado [jtex](https://mystmd.org/jtex).
 
-## MyST Project
+Damos un panorama del ecosistema y mostramos cómo usarlo con cuadernos de Jupyter, documentos Markdown y libros de Jupyter Book para crear PDF profesionales, sitios web interactivos, libros, blogs y artículos. Ponemos atención especial en los datos estructurados, en los estándares de publicación (por ejemplo, representar cuadernos en JATS XML), en un [*frontmatter*](https://mystmd.org/guide/frontmatter) completo y en dar vida a las [referencias cruzadas](https://mystmd.org/guide/cross-references) y los [identificadores persistentes](https://mystmd.org/guide/external-references) con vistas previas al pasar el cursor: ORCID, ROR, RRID, [DOI](https://mystmd.org/guide/citations), Wikipedia, código de GitHub y otros. Esos metadatos sirven tanto para libros, blogs y sitios de laboratorio como para revistas que incorporan cuadernos de Jupyter.
 
-In this paper we introduce `mystjs`, which allows the popular MyST Markdown syntax to be run directly in a web browser, opening up new workflows for components to be used in web-based editors, [directly in Jupyter](https://github.com/jupyter-book/jupyterlab-myst) and in JupyterLite. The libraries work with current MyST Markdown documents/projects and can export to [LaTeX/PDF](https://myst.tools/docs/mystjs/creating-pdf-documents), [Microsoft Word](https://myst.tools/docs/mystjs/creating-word-documents) and [JATS](https://myst.tools/docs/mystjs/creating-jats-xml) as well as multiple website templates using a [modern](https://myst.tools/docs/mystjs/accessibility-and-performance) React-based renderer. There are currently over 400 scientific journals that are supported through [templates](https://github.com/myst-templates), with [new LaTeX templates](https://myst.tools/docs/jtex/create-a-latex-template) that can be added easily using a Jinja-based templating package, called [jtex](https://myst.tools/docs/jtex).
+## Características de MyST
 
-In our paper we will give an overview of the MyST ecosystem, how to use MyST tools in conjunction with existing Jupyter Notebooks, markdown documents, and JupyterBooks to create professional PDFs and interactive websites, books, blogs and scientific articles. We give special attention to the additions around structured data, standards in publishing (e.g. efforts in representing Notebooks as JATS XML), rich [frontmatter](https://myst.tools/docs/mystjs/frontmatter) and bringing [cross-references](https://myst.tools/docs/mystjs/cross-references) and [persistent IDs](https://myst.tools/docs/mystjs/external-references) to life with interactive hover-tooltips ([ORCID, RoR](https://myst.tools/docs/mystjs/frontmatter), [RRIDs](https://myst.tools/docs/mystjs/external-references#research-resource-identifiers), [DOIs](https://myst.tools/docs/mystjs/citations), [intersphinx](https://myst.tools/docs/mystjs/external-references#intersphinx), [wikipedia](https://myst.tools/docs/mystjs/external-references#wikipedia-links), [JATS](https://myst.tools/docs/mystjs/typography), [GitHub code](https://myst.tools/docs/mystjs/external-references#github-links), and more!). This rich metadata and structured content can be used directly to improve science communication both through self-publishing books, blogs, and lab websites — as well as journals that incorporate Jupyter Notebooks.
+MyST se centra en la escritura científica. Las citas son de primera clase, tanto al escribir como al leer ([](#fig-citas)).
 
-## Features of MyST
+:::{figure} images/citations.png
+:label: fig-citas
+:alt: Página de MyST con una ventana emergente que muestra los datos de una cita.
+Las citas se muestran en una ventana emergente, en la misma línea.
+:::
 
-MyST is focused on scientific writing, and ensuring that citations are first class both for writing and for reading (see Figure 1).
+MyST busca mostrar toda la información posible en su contexto. En la [](#fig-ecuaciones) alguien lee una referencia a una ecuación, **hace clic en ella** y la ve, sin perder el hilo. Head *et al.* (2021) encontraron que estas ideas mejoran la experiencia de lectura y permiten responder preguntas sobre un artículo un **26 % más rápido** que con un PDF tradicional.
 
-![](images/citations.png) **Figure 1**: Citations are rendered with a popup directly inline.
+:::{figure} images/equations.gif
+:label: fig-ecuaciones
+:alt: Animación en la que se abre la vista previa de una ecuación citada en el texto.
+Las referencias cruzadas en contexto mejoran la lectura.
+:::
 
-MyST aims to show as much information in context as possible, for example, Figure 2 shows a reading experience for a referenced equation: you can immediately **click on the reference**, see the equation, all without loosing any context -- ultimately saving you time. Head *et al.* (2021) found that these ideas both improved the overall reading experience of articles as well as allowed researchers to answer questions about an article **26% faster** when compared to a traditional PDF!
+Una meta de fondo es la reproducibilidad: compartir más de los métodos y los datos de un trabajo para que otras personas puedan verificarlo y continuarlo. Una forma atractiva de lograrlo es conectar el documento con los datos y el cómputo. En la [](#fig-interactivo), los resultados de un cuaderno de Jupyter son parte del artículo publicado.
 
-![](images/equations.gif) **Figure 2**: In context cross-references improve the reading experience.
+:::{figure} images/interactive.gif
+:label: fig-interactivo
+:alt: Animación de un gráfico interactivo dentro de un artículo.
+Datos, interactividad y cómputo dentro de un artículo de MyST.
+:::
 
-One of the important underlying goals of practicing reproducibility, sharing more of the methods and data behind a scientific work so that other researchers can both verify as well as build upon your findings. One of the exciting ways to pull for reproducibility is to make documents directly linked to data and computation! In Figure 3, we are showing outputs from a Jupyter Notebook directly part of the published scientific narrative.
+Para lograr todo esto, el contenido de un documento de MyST debe estar bien definido. De eso dependen las vistas previas, las citas enlazadas y la compatibilidad con estándares como JATS (*Journal Article Tag Suite*). La especificación [`myst-spec`](https://mystmd.org/spec) recoge esa información y permite transformarla entre formatos como PDF, Word, JSON y JATS XML ([](#fig-estructura)). Los cambios se acuerdan en comunidad, con [propuestas de mejora (MEP)](https://mep.mystmd.org).
 
-![](images/interactive.gif) **Figure 3**: Embedding data, interactivity and computation into a MyST article.
+:::{figure} images/structured-data.gif
+:label: fig-estructura
+:alt: Animación que muestra un mismo documento convertido en varios formatos.
+Los datos detrás de MyST son **estructurados**, y por eso se convierten en muchos tipos de documento.
+:::
 
-To drive all of these features, the contents of a MyST document needs to be well defined. This is critical for powering interactive hovers, linked citations, and compatibility with scientific publishing standards like the Journal Article Metadata Tag Suite (JATS). We have an emerging specification for MyST, [`myst-spec`](https://spec.myst.tools), that aims to capture this information and transform it between many different formats, like PDF, Word, JSON, and JATS XML (Figure 4). This specification is arrived at through a community-centric MyST Enhancement Proposal ([MEP](https://compass.executablebooks.org/en/latest/meps.html)) process.
+El PDF sigue siendo una de las formas más comunes de comunicar ciencia. MyST lo crea muy bien, con una biblioteca de plantillas llamada `jtex`. El documento de la [](#fig-pdf) se hizo con MyST.
 
-![](images/structured-data.gif) **Figure 4**: The data behind MyST is **structured**, which means we can transform it into many different document types and use it to power all sorts of exciting features!
+:::{figure} images/pdf-two-column.png
+:label: fig-pdf
+:alt: Artículo en PDF a dos columnas.
+Un PDF generado con MyST.
+:::
 
-One of the common forms of scientific communication today is through PDF documents. MyST has excellent support for creating PDF documents, using a data-driven templating library called `jtex`. The document in Figure 5 was created using MyST!
+## Conclusión
 
-![](images/pdf-two-column.png) **Figure 5**: A PDF rendering through MyST.
+Hay muchas oportunidades de mejorar la comunicación de la ciencia abierta: que sea más interactiva, accesible y reproducible, y que produzca y use datos estructurados durante toda la investigación. El ecosistema de `mystjs` tiene esos datos en su centro. Nos encantaría que lo probara: empiece en <https://mystmd.org>.
 
-## Conclusion
+## Referencias
 
-There are many opportunities to improve open-science communication, to make it more interactive, accessible, more reproducible, and both produce and use structured data throughout the research-writing process. The `mystjs` ecosystem of tools is designed with structured data at its core. We would love if you gave it a try -- learn to get started at <https://myst.tools>.
+Bourne, P. E., Clark, T. W., Dale, R., De Waard, A., Herman, I., Hovy, E. H. y Shotton, D. (2012). *Improving The Future of Research Communications and e-Scholarship*. FORCE11. doi:10.4230/DAGMAN.1.1.41
 
-## References
+Head, A., Lo, K., Kang, D., Fok, R., Skjonsberg, S., Weld, D. S. y Hearst, M. A. (2021). Augmenting Scientific Papers with Just-in-Time, Position-Sensitive Definitions of Terms and Symbols. *Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems*. doi:10.1145/3411764.3445648
 
-Bourne, Philip E., Clark, Timothy W., Dale, Robert, De Waard, Anita, Herman, Ivan, Hovy, Eduard H., Shotton, David. (2012)"Improving The Future of Research Communications and e-Scholarship". FORCE11. doi:10.4230/DAGMAN.1.1.41
-
-Head, A., Lo, K., Kang, D., Fok, R., Skjonsberg, S., Weld, D. S., & Hearst, M. A. (2021, May). Augmenting Scientific Papers with Just-in-Time, Position-Sensitive Definitions of Terms and Symbols. Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems. 10.1145/3411764.3445648
+**Siguiente:** [Publicar cuadernos interactivos](07-notebook.ipynb)
