@@ -18,20 +18,8 @@ Tanto las **máquinas virtuales (VM)** como los **contenedores Docker** buscan a
 - Una **máquina virtual** virtualiza el **hardware**. Un **hipervisor** (como VirtualBox, VMware o KVM) le presenta a cada VM su propia CPU, memoria, disco y red virtuales. Puede funcionar sobre el sistema operativo anfitrión, como VirtualBox, o directamente sobre el hardware, como VMware ESXi. Dentro de cada VM debe instalarse un **sistema operativo invitado completo** con su propio núcleo (*kernel*).
 - Un **contenedor Docker** realiza **virtualización a nivel de sistema operativo**. No virtualiza hardware ni arranca un segundo sistema operativo: todos los contenedores **comparten el kernel** del anfitrión Linux. El mismo kernel los aísla con dos mecanismos: los *namespaces* separan procesos, red y archivos, y los *cgroups* limitan CPU y memoria.
 
-```{mermaid}
-flowchart TB
-    subgraph VM["Máquina virtual (VM)"]
-        direction TB
-        V1["App + dependencias"] --> V2["SO invitado completo, con su kernel"]
-        V2 --> V3["Hipervisor (VirtualBox, KVM, VMware)"]
-        V3 --> V4["SO anfitrión + hardware"]
-    end
-    subgraph DC["Contenedor Docker"]
-        direction TB
-        D1["App + dependencias"] --> D2["Docker Engine"]
-        D2 --> D3["SO anfitrión (kernel compartido) + hardware"]
-    end
-```
+:::{anywidget} interactivos/contenedores.mjs
+:::
 
 :::{iframe} https://www.youtube.com/embed/BUYRuiC-yEA
 :width: 100%

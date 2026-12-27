@@ -4,9 +4,15 @@ title: Google Earth Engine
 subtitle: Recursos para aprender GEE
 
 ---
-# Spatial Data Management with Google Earth Engine
+Google Earth Engine (GEE) guarda décadas de imágenes de satélite y las procesa en los servidores de Google. Usted escribe la receta en Python o JavaScript y recibe solo el resultado.
 
-Esta lista de videos proviene de Youtube (https://www.youtube.com/playlist?list=PLAxJ4-o7ZoPdz9LHIJIxHlZe3t-MRCn61)
+:::{tip} Empiece por la práctica
+[Medir la cicatriz de un incendio](02-cicatriz-incendio.ipynb) recorre un caso completo en Nemocón (Cundinamarca): buscar imágenes, quitar nubes, calcular el área quemada y detectar un resultado falso.
+:::
+
+## Curso en video: *Spatial Data Management with Google Earth Engine*
+
+Son 20 lecciones en inglés, de la [lista de reproducción original en YouTube](https://www.youtube.com/playlist?list=PLAxJ4-o7ZoPdz9LHIJIxHlZe3t-MRCn61).
 
 | | |
 | --- | --- |

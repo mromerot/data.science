@@ -77,9 +77,9 @@ Modelos, datasets y Spaces de IA abiertos, con un caso aplicado.
 
 :::{card} 🛰️ Google Earth Engine
 :link: gee/gee.md
-:footer: 20 videos
+:footer: 20 videos y 1 práctica
 
-Gestión y análisis de datos espaciales en la nube con GEE y geemap.
+Gestión y análisis de datos espaciales en la nube con GEE y geemap, y una práctica en Colombia: medir la cicatriz de un incendio.
 :::
 
 :::{card} 🗺️ QGIS

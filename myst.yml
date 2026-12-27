@@ -124,6 +124,7 @@ project:
     - title: Google Earth Engine
       children:
         - file: gee/gee.md
+        - file: gee/02-cicatriz-incendio.ipynb
     - title: QGIS
       children:
         - file: qgis/qgis.md
