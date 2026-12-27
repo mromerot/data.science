@@ -14,9 +14,9 @@ Si tienes alguna duda, sugerencia o quieres contribuir, no dudes en contactarme 
 
 :::{card} 📊 Google Colab
 :link: google-colab/01-Introduccion-Colab.ipynb
-:footer: 6 capítulos
+:footer: 7 capítulos
 
-Cuadernos Jupyter en la nube, asistentes de IA y Colab desde VS Code.
+Cuadernos Jupyter en la nube, asistentes de IA, Colab desde VS Code y Kaggle Notebooks.
 :::
 
 :::{card} 🧑‍💻 VS Code
