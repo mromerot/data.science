@@ -329,7 +329,8 @@ nb.code(r"""
 USAR_CLAUDE = False                                          # cámbielo a True si tiene una credencial: genera costos
 
 if USAR_CLAUDE:
-    import anthropic                                         # pip install anthropic
+    %pip install -q anthropic
+    import anthropic
     # En Colab: from google.colab import userdata; os.environ["ANTHROPIC_API_KEY"] = userdata.get("ANTHROPIC_API_KEY")
     cliente = anthropic.Anthropic()
     print(agente(cliente, "¿Puede un alcalde ordenar la demolición de una vivienda en riesgo? ¿Qué requisitos debe cumplir?"))
@@ -519,7 +520,7 @@ nb.md(r"""
 | evaluar respuestas | parecido no es verdad; verifique las citas con código | `verificar`, juez calibrado |
 | inyección de instrucciones | lo leído son datos, no órdenes | herramientas sin permisos de más |
 
-En el último cuaderno, [Ética de la IA](10-etica-ia.ipynb), nos preguntamos qué puede salir mal cuando estos modelos influyen en decisiones sobre personas.
+En el cuaderno siguiente, [Ética de la IA](10-etica-ia.ipynb), nos preguntamos qué puede salir mal cuando estos modelos influyen en decisiones sobre personas.
 
 ## Fuentes
 
