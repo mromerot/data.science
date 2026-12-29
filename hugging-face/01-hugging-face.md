@@ -25,7 +25,7 @@ What is Hugging Face? - Models, Datasets & Spaces.
 
 El **Hugging Face Hub** (<https://huggingface.co>) es el repositorio central de la plataforma, con cientos de miles de modelos y decenas de miles de datasets disponibles públicamente. Cada modelo cuenta con una «model card» que documenta su arquitectura, su uso previsto, sus limitaciones y ejemplos de código para implementarlo en pocas líneas.
 
-Los **Spaces** permiten publicar demos interactivas sin gestionar infraestructura propia, lo que facilita mostrar el funcionamiento de un modelo a cualquier persona directamente desde el navegador. Los Spaces estáticos (HTML y JavaScript) son gratuitos; crear uno con Gradio o con Docker requiere hoy un plan de pago, y las apps de Streamlit se publican como Space de Docker. La lección [Probar y publicar](../streamlit/07-probar-publicar.md) compara otras opciones, varias de ellas gratuitas.
+Los **Spaces** permiten publicar demos interactivas sin gestionar infraestructura propia, lo que facilita mostrar el funcionamiento de un modelo a cualquier persona directamente desde el navegador. Los Spaces estáticos (HTML y JavaScript) son gratuitos; crear uno con Gradio o con Docker requiere hoy un plan de pago, salvo hasta dos Spaces de Gradio con GPU compartida (ZeroGPU) en cuentas personales gratuitas, y las apps de Streamlit se publican como Space de Docker. La lección [Probar y publicar](../streamlit/07-probar-publicar.md) compara otras opciones, varias de ellas gratuitas.
 
 :::{iframe} https://www.youtube.com/embed/XvSGPZFEjDY
 :width: 100%

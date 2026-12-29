@@ -203,13 +203,13 @@ gr.Interface(
 
 `top_k=None` hace que el pipeline devuelva las tres etiquetas con su probabilidad, que `gr.Label` dibuja como barras. Para «El servicio de buses mejoró mucho este año.», `analizar` devuelve `{'POS': 0.86, 'NEU': 0.125, 'NEG': 0.015}` (redondeado).
 
-Para publicarlo:
+Para probarla sin costo, use Colab: `pip install gradio`, ejecute el código y la demo aparece dentro del cuaderno. Con `launch(share=True)` obtiene además un enlace público temporal para compartirla.
 
-1. En <https://huggingface.co/new-space>, elija un nombre, el SDK **Gradio** y el hardware gratuito de CPU.
+Para publicarla en un Space de Gradio, Hugging Face exige hoy un plan de pago, con una excepción: una cuenta personal gratuita, con el correo verificado y más de 30 días de creada, puede tener hasta dos Spaces con [ZeroGPU](https://huggingface.co/docs/hub/spaces-zerogpu), una GPU compartida. Los pasos son:
+
+1. En <https://huggingface.co/new-space>, elija un nombre, el SDK **Gradio** y el hardware: **ZeroGPU** si su cuenta es gratuita, o CPU básico si tiene un plan de pago. Con ZeroGPU, agregue `import spaces` al comienzo de `app.py`, `device="cuda"` en `pipeline(...)` y el decorador `@spaces.GPU` sobre `analizar`.
 2. Suba `app.py` y un `requirements.txt` con las dependencias (`transformers` y `torch`), desde la web o con Git, porque cada Space es también un repositorio.
 3. El Space se construye solo y en unos minutos queda en `https://huggingface.co/spaces/su-usuario/nombre`, listo para compartir.
-
-Puede probar la interfaz antes en Colab: `pip install gradio`, ejecute el código y la demo aparece dentro del cuaderno.
 
 ## El curso oficial de Hugging Face
 
@@ -227,4 +227,4 @@ Welcome to the Hugging Face course.
 1. Cargue SIB-200 en otro idioma que conozca (por ejemplo `por_Latn` o `eng_Latn`) y compare el número de frases por categoría con el español.
 2. Repita la evaluación *zero-shot* cambiando las etiquetas por frases más descriptivas («noticia sobre deportes», «texto sobre salud»…). ¿Mejora la exactitud?
 3. Con el censo, calcule con `filter` cuántos árboles se registraron antes de 2010 y compárelo con el resultado en pandas.
-4. Cree un Space con la demo de sentimiento y compártalo.
+4. Ejecute la demo de sentimiento en Colab y compártala con `launch(share=True)`. Si su cuenta lo permite, publíquela en un Space.
