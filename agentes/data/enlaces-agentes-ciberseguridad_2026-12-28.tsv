@@ -1,0 +1,25 @@
+estado	url	detalle
+200	https://ai.meta.com/blog/practical-ai-agent-security/	
+200	https://arxiv.org/abs/2302.12173	
+200	https://arxiv.org/abs/2406.01637	
+200	https://arxiv.org/abs/2406.13352	
+200	https://arxiv.org/abs/2503.00061	
+200	https://arxiv.org/abs/2503.17332	
+200	https://arxiv.org/abs/2503.18813	
+200	https://arxiv.org/abs/2506.08837	
+200	https://arxiv.org/abs/2509.10540	
+200	https://arxiv.org/abs/2602.21012	
+200	https://arxiv.org/abs/2612.11607	
+200	https://assets.anthropic.com/m/ec212e6566a0d47/original/Disrupting-the-first-reported-AI-orchestrated-cyber-espionage-campaign.pdf	https://assets.claude.com/d7dd50dd1185f59be051b307150d877f2b82bd2c.pdf
+200	https://gobiernodigital.mintic.gov.co/692/articles-437116_recurso_1.pdf	
+200	https://huggingface.co/blog/security-incident-july-2026	
+200	https://openai.com/index/hugging-face-model-evaluation-security-incident/	
+200	https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/	
+200	https://www.bleepingcomputer.com/news/security/anthropic-claims-of-claude-ai-automated-cyberattacks-met-with-doubt/	
+200	https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks	
+200	https://www.darpa.mil/news/2025/aixcc-results	
+200	https://www.mdpi.com/2073-431X/15/9/570	
+200	https://www.mintic.gov.co/portal/715/w3-article-442654.html	https://www.mintic.gov.co/portal/inicio/Sala-de-prensa/Noticias/442654:Ministra-TIC-propone-que-COLCERT-lidere-la-articulacion-nacional-para-enfrentar-las-amenazas-ciberneticas
+200	https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection	
+200	https://www.usenix.org/conference/usenixsecurity26/presentation/nasr	
+403	https://genai.owasp.org/ai-security-initiative/top-10-for-agentic-applications/	
