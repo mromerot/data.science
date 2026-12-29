@@ -27,7 +27,8 @@ function render({ model, el }) {
   });
   el.append(estilo, caja);
 
-  const sel = `a[href*="${model.get("archivo")}"][href$=".mp3"]`;
+  // MyST recorta a 20 caracteres el nombre del archivo publicado y le agrega un código
+  const sel = `a[href*="${model.get("archivo").slice(0, 20)}"][href$=".mp3"]`;
   const buscar = () => {
     const enlace = document.querySelector(sel);
     if (enlace) audio.src = enlace.href;
