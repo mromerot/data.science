@@ -307,3 +307,6 @@ figcaption, article figcaption p { font-size: 14.4px; line-height: 1.55; }
 :is(.myst-navbar-end, .myst-primary-sidebar-navbar-end) a[href="https://mromerot.github.io/"] > svg { display: none; }
 :is(.myst-navbar-end, .myst-primary-sidebar-navbar-end) a[href="https://mromerot.github.io/"]:is(:hover,:focus-visible) { border-color: #E77500; transform: rotate(30deg); }
 @media (prefers-reduced-motion: reduce) { :is(.myst-navbar-end, .myst-primary-sidebar-navbar-end) a[href="https://mromerot.github.io/"]:is(:hover,:focus-visible) { transform: none; } }
+
+/* En pantallas angostas, el enlace «#» oculto junto a un título no debe ensanchar la página */
+@media (max-width: 639px) { main { overflow-x: clip; } }

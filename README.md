@@ -81,6 +81,13 @@ Línea de comandos, estructuras de datos, POO y SQL; recopilación, limpieza, ET
 De la regresión a los agentes: evaluación rigurosa, clasificación, árboles y boosting, agrupamiento, redes y grafos, series de tiempo, redes neuronales y visión, recomendación, RAG y ética, y de ahí a la API de Claude y a poner un modelo en producción, con datos de emergencias de Colombia.
 :::
 
+:::{card} 🤖 Agentes
+:link: agentes/01-que-es-un-agente.md
+:footer: 6 lecciones
+
+Qué es un agente, para qué sirve en ciencias, trabajos repetitivos y uso individual, y qué riesgos trae en ciberseguridad. Cómo construirlo con Claude, ChatGPT y Gemini, con y sin código, y un caso aplicado: un artículo de Nature convertido en agente.
+:::
+
 :::{card} 🎈 Streamlit
 :link: streamlit/01-introduccion-streamlit.md
 :footer: 7 lecciones

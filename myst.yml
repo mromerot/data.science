@@ -4,7 +4,7 @@ project:
   id: 25dff7c5-7adc-40df-8ee9-9bbcb09ca0d3
   title: Herramientas de ciencia de datos
   # description:
-  keywords: [data science, Python, Myst, Jupyter, notebooks, Google Colab, VS Code, Docker, Hugging Face, Streamlit, Qgis]
+  keywords: [data science, Python, Myst, Jupyter, notebooks, Google Colab, VS Code, Docker, Hugging Face, Streamlit, agentes de IA, MCP, Qgis]
   authors:
     - name: Mauricio Romero T.
   github: https://github.com/mromerot/data.science.git
@@ -105,6 +105,14 @@ project:
         - file: aprendizaje/10-etica-ia.ipynb
         - file: aprendizaje/11-claude-api.ipynb
         - file: aprendizaje/12-modelo-produccion.ipynb
+    - title: Agentes
+      children:
+        - file: agentes/01-que-es-un-agente.md
+        - file: agentes/02-usos-agentes.md
+        - file: agentes/03-agentes-ciberseguridad.md
+        - file: agentes/04-agente-sin-codigo.md
+        - file: agentes/05-agente-con-codigo.md
+        - file: agentes/06-articulo-agente.md
     - title: Streamlit
       children:
         - file: streamlit/01-introduccion-streamlit.md
