@@ -40,14 +40,22 @@ import sys
 if "google.colab" in sys.modules:
     %pip install -q anthropic
 
-import json, re
+import json, re, time
+from urllib.error import URLError
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
 URL = ("https://www.datos.gov.co/resource/2343-nuqp.csv?$limit=20000"
        "&$select=fecha,departamento,municipio,evento,hectareas,comentarios,codigo_emergencia")
-r = pd.read_csv(URL)
+for intento in range(4):              # datos.gov.co a veces se cae unos segundos
+    try:
+        r = pd.read_csv(URL)
+        break
+    except URLError:
+        if intento == 3:
+            raise
+        time.sleep(5 * (intento + 1))
 r["comentarios"] = r["comentarios"].fillna("").str.upper()
 
 masa = r[r["evento"] == "MOVIMIENTO EN MASA"]

@@ -2,7 +2,7 @@
 
 Este proyecto es un libro reproducible que compila recursos y tutoriales relacionados con la ciencia de datos.
 
-Está hecho con [MyST Markdown](https://mystmd.org/) empleando herramientas basadas en Python, Markdown, Google Colab, Jupyter Notebook, VS Code, Antigravity, Docker, Hugging Face, GitHub, bases de datos, MyST, Quarto y QGIS.
+Está hecho con [MyST Markdown](https://mystmd.org/) empleando herramientas basadas en Python, Markdown, Google Colab, Jupyter Notebook, VS Code, Antigravity, Docker, Streamlit, Hugging Face, GitHub, bases de datos, MyST, Quarto y QGIS.
 
 Tiene el propósito de documentar y compartir recursos, ejercicios y pruebas con estas herramientas aplicadas a analizar y visualizar datos, potenciadas con el uso de asistentes de IA. Para aprender R, vea el [Curso de R](https://mromerot.github.io/curso-de-r/), que se publica aparte.
 
@@ -59,6 +59,13 @@ Línea de comandos, estructuras de datos, POO y SQL; recopilación, limpieza, ET
 :footer: 12 cuadernos
 
 De la regresión a los agentes: evaluación rigurosa, clasificación, árboles y boosting, agrupamiento, redes y grafos, series de tiempo, redes neuronales y visión, recomendación, RAG y ética, y de ahí a la API de Claude y a poner un modelo en producción, con datos de emergencias de Colombia.
+:::
+
+:::{card} 🎈 Streamlit
+:link: streamlit/01-introduccion-streamlit.md
+:footer: 7 lecciones
+
+Convertir un análisis en una aplicación web solo con Python: cifras, mapas, filtros, estado y caché, un tablero completo de emergencias de Colombia y cómo probarlo y publicarlo, con apps que corren en la misma página.
 :::
 
 :::{card} 📝 MyST Markdown

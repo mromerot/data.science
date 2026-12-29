@@ -1,0 +1,10 @@
+[theme]
+primaryColor = "#1a6fa3"
+baseRadius = "0.5rem"
+
+[theme.light]
+textColor = "#2b3440"
+secondaryBackgroundColor = "#f4f7fa"
+
+[browser]
+gatherUsageStats = false

@@ -18,6 +18,7 @@ ICONOS = {
     "Python": "python",
     "Fundamentos de programación y datos": "fundamentos",
     "Aprendizaje automático e IA": "aprendizaje",
+    "Streamlit": "streamlit",
     "MyST Markdown": "myst",
     "Hugging Face": "huggingface",
     "Google Earth Engine": "gee",

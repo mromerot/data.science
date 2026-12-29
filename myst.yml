@@ -4,7 +4,7 @@ project:
   id: 25dff7c5-7adc-40df-8ee9-9bbcb09ca0d3
   title: Herramientas de ciencia de datos
   # description:
-  keywords: [data science, Python, Myst, Jupyter, notebooks, Google Colab, VS Code, Docker, Hugging Face, Qgis]
+  keywords: [data science, Python, Myst, Jupyter, notebooks, Google Colab, VS Code, Docker, Hugging Face, Streamlit, Qgis]
   authors:
     - name: Mauricio Romero T.
   github: https://github.com/mromerot/data.science.git
@@ -19,6 +19,7 @@ project:
   # - /hugging-face/images/     - 2 figuras del ejemplo de conteo de árboles
   # - /python/images/           - Listo para contenido Python
   # - /qgis/images/             - 2 figuras de la práctica
+  # - /streamlit/images/        - Capturas de las apps de ejemplo
   # - /images/                  - Solo para assets globales (logo, favicon, imágenes compartidas)
   #
   # VENTAJAS: Referencias simples (images/file.png), modularidad, portabilidad, escalabilidad
@@ -104,6 +105,15 @@ project:
         - file: aprendizaje/10-etica-ia.ipynb
         - file: aprendizaje/11-claude-api.ipynb
         - file: aprendizaje/12-modelo-produccion.ipynb
+    - title: Streamlit
+      children:
+        - file: streamlit/01-introduccion-streamlit.md
+        - file: streamlit/02-mostrar-datos.md
+        - file: streamlit/03-controles.md
+        - file: streamlit/04-estado.md
+        - file: streamlit/05-cache-rendimiento.md
+        - file: streamlit/06-tablero.md
+        - file: streamlit/07-probar-publicar.md
     - title: MyST Markdown
       children:
         - file: myst/config-myst.md

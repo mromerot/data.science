@@ -10,8 +10,10 @@ El cuaderno 05 explica paso a paso lo que hace cargar_emergencias(); los cuadern
 """
 from __future__ import annotations
 
+import time
 import unicodedata
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 
 import pandas as pd
 
@@ -38,6 +40,22 @@ EVENTOS_EQUIVALENTES = {
     "0": None,
     "NO REGISTRA": None,
 }
+
+
+def _leer_csv(url: str, intentos: int = 4, pausa: float = 5, **opciones) -> pd.DataFrame:
+    """pd.read_csv que reintenta si el portal está caído o saturado (HTTP 429 o 5xx, sin conexión)."""
+    for intento in range(1, intentos + 1):
+        try:
+            return pd.read_csv(url, **opciones)
+        except (URLError, TimeoutError, ConnectionError) as error:
+            pasajero = not isinstance(error, HTTPError) or error.code == 429 or error.code >= 500
+            if not pasajero:                      # p. ej. 404: repetir no sirve
+                raise
+            if intento == intentos:
+                servidor = url.split("/")[2]
+                raise RuntimeError(f"{servidor} no responde después de {intentos} intentos ({error}). "
+                                   "Suele ser pasajero: vuelva a ejecutar la celda en unos minutos.") from error
+            time.sleep(pausa * intento)
 
 
 def normalizar(texto) -> str | None:
@@ -106,7 +124,7 @@ def cargar_emergencias(cache: str | Path = "datos/emergencias_2019_2025_v2.parqu
         return pd.read_parquet(cache)
     partes = []
     for id_, renombrar in FUENTES_EMERGENCIAS.items():
-        d = pd.read_csv(SOCRATA.format(id=id_), dtype=str)
+        d = _leer_csv(SOCRATA.format(id=id_), dtype=str)
         d = d.drop_duplicates().rename(columns=renombrar)     # duplicados exactos sobre todas las columnas crudas
         d = d[COLUMNAS].assign(fuente=id_)
         partes.append(d)
@@ -131,7 +149,7 @@ def cargar_emergencias(cache: str | Path = "datos/emergencias_2019_2025_v2.parqu
 
 def cargar_divipola() -> pd.DataFrame:
     """Municipios de Colombia con código DIVIPOLA de 5 dígitos y coordenadas de la cabecera."""
-    d = pd.read_csv(SOCRATA.format(id="gdxc-w37w"), dtype=str)
+    d = _leer_csv(SOCRATA.format(id="gdxc-w37w"), dtype=str)
     for c in ["latitud", "longitud"]:
         d[c] = pd.to_numeric(d[c].str.replace(",", ".", regex=False), errors="coerce")
     return d.rename(columns={"cod_mpio": "divipola", "dpto": "departamento_dane", "nom_mpio": "municipio_dane"})
@@ -143,7 +161,7 @@ MES_CENTRAL = {"DJF": 1, "JFM": 2, "FMA": 3, "MAM": 4, "AMJ": 5, "MJJ": 6,
 
 def cargar_oni() -> pd.DataFrame:
     """ONI mensual: cada temporada de tres meses se asigna a su mes central (DJF → enero)."""
-    o = pd.read_csv("https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt", sep=r"\s+")
+    o = _leer_csv("https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt", sep=r"\s+")
     o["fecha"] = pd.to_datetime(dict(year=o["YR"], month=o["SEAS"].map(MES_CENTRAL), day=1))
     o = o.rename(columns={"ANOM": "oni"})[["fecha", "oni"]]
     o["fase"] = pd.cut(o["oni"], [-10, -0.5, 0.4999, 10], labels=["La Niña", "Neutral", "El Niño"])
@@ -154,7 +172,7 @@ def cargar_temperatura_global() -> pd.DataFrame:
     """Anomalía anual de la temperatura global (tierra y océano, °C respecto a 1901–2000), NOAA NCEI."""
     url = ("https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series/"
            "globe/land_ocean/12/12/1850-2026/data.csv")
-    t = pd.read_csv(url, comment="#")
+    t = _leer_csv(url, comment="#")
     t.columns = ["anio", "anomalia"]
     return t
 

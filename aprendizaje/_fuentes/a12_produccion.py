@@ -307,7 +307,7 @@ nb.code(r"""
 futuro["pred"] = modelo.predict(futuro[COLUMNAS])
 por_mes = futuro.groupby("mes").apply(lambda g: pd.Series({
     "real": g["reportes"].sum(), "pronosticado": np.expm1(g["pred"]).sum(),
-    "error": rmse(g["y"], g["pred"]), "error base": rmse(g["y"], g["y_m12"])}))
+    "error": rmse(g["y"], g["pred"]), "error base": rmse(g["y"], g["y_m12"])}), include_groups=False)
 
 fig, ax = plt.subplots(figsize=(9, 3.8))
 ax.plot(por_mes.index, por_mes["real"], color=AZUL, lw=2.5)
@@ -436,7 +436,7 @@ nb.ejercicio(3, r"""
 """)
 nb.solucion(r"""
 g24 = futuro[futuro["mes"].dt.year == 2024].groupby("departamento").apply(lambda g: pd.Series({
-    "modelo": rmse(g["y"], g["pred"]), "base": rmse(g["y"], g["y_m12"])}))
+    "modelo": rmse(g["y"], g["pred"]), "base": rmse(g["y"], g["y_m12"])}), include_groups=False)
 print(g24.sort_values("modelo", ascending=False).head(6).round(2))
 print("\ndepartamentos donde la línea base gana:", int((g24["base"] < g24["modelo"]).sum()), "de", len(g24))
 """)
